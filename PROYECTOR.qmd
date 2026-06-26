@@ -1,0 +1,340 @@
+---
+title: "Proyecto de aula"
+author: "Ramos-Barros Jostyn Rafael"
+format: html
+editor: visual
+# bibliography:
+#   - references.bib
+execute:
+  echo: false
+  message: false
+  warning: false
+---
+
+# Evaluación multitemporal de la calidad ecológica en la cuenca baja de la Sierra Nevada de Santa Marta, río Sevilla, Reserva Ecoturistica La Danta, mediante indices basado en peces
+
+## INTRODUCCIÓN
+
+Las condiciones fisicoquímicas del agua en sistemas lóticos, son el resultado de la interacción de variables ambientales como la temperatura, precipitación, la humedad, el viento, la nubosidad y la evaporación, de igual forma las características geomorfológicas del cauce; la solubilidad del material rocoso, lo suspensión del sedimento y la naturaleza del sustrato (Blanco Cervantes & Blanco-Cervantes, 2022). En este sentido, las especies se distribuyen por zonas siguiendo un gradiente longitudinal del río, cuya incidencia se encuentra estrechamente relacionada con la geomorfología del cuerpo de agua, variables fisicoquímicas y estructura del hábitat (Esselman et al., 2006).
+
+Las costas Pacifica y Caribe de Colombia reciben descargas de ríos continentales y arroyos costeros que, al igual que los de Mesoamerica y el Caribe insular, se caracterizan por ceuncas reducidas, pendientes pronunciadas y desembocadura directa al mar (C. M. Blanco Cervantes & Blanco-Cervantes, 2023). En particular la Sierra Nevada de Santa Marta (SNSM) articula tres macrocuencas; Caribe, Occidental y Oriental que conforman mas de 30 ríos y numerosas quebradas, sustentando cerca de 95 especies de peces dulceacuicolas, estuarinos y marinas con distribucion diferencial segun la vertiente (Fundación ProSierra Nevada de Santa Marta, 2012). El río Sevilla nace en el flanco Occidental de la SNSM y desemboca en la Cienaga Grande de Santa Marta. La cuenca baja de río Sevilla se encuentra dominada por cultivos de palma de aceite (14%) y plantaciones de banano, actividades que demandan grandes volumenes de agua para riego y son gestionadas por la asociacion de usuarios ASOSEVILLA (Bazin et al., 2022). en zonas medias predomina la produccion cafetera, mientras que en la parte alta se conservan coberturas boscosas y territorios de comunidades indigeneas (Parada et al., 2015).
+
+la intensa presión agrícola, sumada a la descarga de aguas residuales sin tratar y al usoo de agroquimicos ha generado serios problemas en la calidad del agua en distintos tramos del río, adicional a las cargas de contaminacion que transporta el rio (coliformes, sedimentos y materia orgánica) que representan una amenaza directa tanto para río Sevilla como para la CGSM (Parada et el., 2015). El deterioro progesivo de las condiciones fisicoquimicas e hidrologicas del río Sevilla y la ausencia de monitoreos ecologicos en su ceunca baja evidencia la necesidad de evaluar la salud del ecosistema fluvial mediante herramientas biologicas integradoras. En este contexto surge la pregunta **¿cómo ha variado la calidad ecológica de la ceunca baja del río Sevilla, Reserva ecoturistica La Danta, entre los años 2021 y 2023, a partir de un ensamblaje de peces como bioindicadores?** Los índices de Calidad Ecologica (ICE) basado en ensamblajes de peces son indicadores sensibles y confiables al respecto, debido a que estos organismos integfan a su biologia los efectos acumulados de las perturbaciones a lo largo del tiempo y espacio (Quiñones, 2022). por ello el presente estudio tiene como objetivo evaluar la calidad ecologica de un tramo de la cuenca baja del río Sevilla, Reserva ecoturistica La Danta, mediante un analisis multitemporal 2021-2023, con el fin de identificar cambios y tendencias en la integridad biotica del sistema.
+
+## MATERIAL Y METODOS
+
+### Área de estudio.
+
+El presente análisis se centra en la localidad de río Sevilla, Reserva Ecoturistica La Danta a 75 m.s.n.m. en las coordenadas 10° 45´ 20.7´´ N, 74° 05´11.9´´ 0, cuenca baja de la SNSM, departamento del Magdalena, Colombia. El sector de La Danta, se caracteriza por presentar un sustrato abundante en arena y detrito, con piedras de diferentes tamaños tanto dentro del río como a las afueras, lo que ocasiona zonas de corrientes rápidas y lentas. La parte más alta del tramo se encuentra predominada por rocas de gran tamaño generando pequeñas cascadas y rápidos, al igual que la zona más baja, generando únicamente zona de rápidos. Se presentan zonas de baja velocidad en las orillas que generan áreas de depósitos de sedimentos orgánicos, productos de acumulación tanto de materia alóctona como autóctona evidenciando un banco de lodo o fango (García-Alzate, 2007). En el área de estudio se desarrollan actividades turísticas, recreación, senderismo, lavado de ropa y zona de balneario, que generan perturbaciones a las comunidades acuáticas (macroinvertebrados, peces, fitoplancton y zooplancton) presentes en el tramo de La Danta.
+
+### Fase de campo y laboratorio
+
+\
+La determinacion de las variables fisicoquimicas se realizaron *in situ* con ayuda de un multiparámetro, siguiendo: Temperatura superficial del agua (Tsup °C) y Temperatura ambiente (T°C) minimia y maxima, Oxígeno disuelto (OD), porcentaje de saturación de oxígeno (OD%), pH y conductividad eléctrica (CE) y el porcentaje de Humedad relativa (HR%). Se analizaron la acidez, la alcalinidad, los cloruros, el amonio, los sulfatos, los fosfatos y la dureza total siguiendo la metodología propuesta por la APHA (2023). Además, el CO~2~, los nitratos, el fósforo total y el nitrógeno total utilizando kits de titulacion quimica. tambien se tomo la medida de la intensidad luminica (IL Klux) con ayuda de un Luxometro. con un total de 21 variables para 12 estaciones de muestreo para cada año.
+
+La recolecta de peces se realizó con redes de arraste a favor de la corriente, en contra y de orrila a orilla tratando de abarcar toda el area de estudio. La identificaicon taxonomica se realizo *in situ.* se fijaron los ejemplares con formol al 10% durante 8 dias, se preservaron en alcohol al 70% y se incluyeron en la coleccion de peces de la Universidad del Atlantico (UARC-IC) con sus respectivas etiquetas de lote.
+
+Los datos fueron proporcionados por 2 salidas de campo en los años 2021 y 2023 de la electiva de Ictiologia dirigida por el profesor Carlos García Alzate.
+
+### Analisis de datos
+
+para el calculo del índice de Calidad Ecológica (ICE) se siguió la metodología propuesta por Chalar et al. (2011), Forero et al. (2014) y Hernández et al. (2020), ejecutando todos los procedimiento en el software R, versión xxx, siquiendo la guía de Guzman-Soto y Tamaris-Turizo (2026), mediante los paquetes *usdm, vegan* (Oksanen et al., 2022), *scales, rioja* (Juggins, 2022), *factoextra* (Kassambara & Mundt, 2020) y *tydiverse (*Wickham et al., 2019).
+
+se aplico un analisis de Factor de inflación de varianza (VIF) con la funcion *Vifstep* del paquete *usdm* (umbral VIF\<5) para eliminar variables fisicoquimcias redundantes para cada año. las matrices de abundancia biologica fueron transformadas a log(x+1) y se realizó un Análisis de Correspondencia sin tendencia (DCA) con la función decorana del paquete *vegan* para determinar el modelo de ordenación adecuado. La lontidus de gradiente fue \>2 por lo que se realizo un ACC para ambos casos. Las variables fisicoquimicas fueron previamente estandarizadas al rango 0-1 con la funcion decostand, y los puntajes de los sitios en el primer eje del ACC fueron reescalados entre 1 y 10 con la funcion *rescale* del paquete *scales*, donde 1 corresponde a la menor calidad ecologica y 10 a la mejor.
+
+Se estimaron los valores optimos y de tolerancia de cada taxon mediante un modelo de promedios ponderados (WA) con la funcion *WA* del paquete *rioja*, y los valores del ICE por estacion se calcularon siguendo la ecuación (1) de Haase y Nolte (2008):
+
+![](images/clipboard-319878799.png){fig-alt="(1)" width="175"}
+
+Donde *OPi* es el valor óptimo, *TOi* la tolerancia y *ABi* la abundancia transformada de cada taxon por estación.
+
+los valores del ICE fueron agrupados mediante un analisis de clúster jerárquico con el metodo de enlace promedio y distacia euclidiana (hclust), visualizado con el paquete *factoextra*, definiendo tres categorias de caliad ecologica: mala, regular y buena. los rangos de cada categoria se estableceiron a partir de valores minimos y maximos del ICE dentro de cada grupo (Forero et al., 2014).
+
+## RESULTADOS
+
+```{r}
+library(readxl)
+read_excel("datos decentes.xlsx")
+library(readxl)
+FQ1 <- read_excel("datos decentes.xlsx", 
+                  sheet = "FQ1")
+library(readxl)
+FQ2 <- read_excel("datos decentes.xlsx", 
+                  sheet = "FQ2")
+library(readxl)
+ICT1 <- read_excel("datos decentes.xlsx", 
+                   sheet = "ICT1")
+library(readxl)
+ICT2 <- read_excel("datos decentes.xlsx", 
+                   sheet = "ICT2")
+library(readr)
+library(scales)
+library(vegan)
+library(rioja)
+library(factoextra)
+library(usdm)
+library(tidyr)
+library(tidyverse)
+```
+
+```{r}
+FQ1_limpio <- data.frame(
+  lapply(FQ1, function(col) {
+    as.numeric(gsub(",", ".", as.character(col), fixed = TRUE))
+  }),
+  row.names = rownames(FQ1),
+  check.names = FALSE
+)
+FQ2_limpio <- data.frame(
+  lapply(FQ2, function(col) {
+    as.numeric(gsub(",", ".", as.character(col), fixed = TRUE))
+  }),
+  row.names = rownames(FQ2),
+  check.names = FALSE
+)
+```
+
+**Tabla 1.** variables fisicoquimicas con menor multicolinealidad (VIF\<5) para el año 2021
+
+```{r}
+viffq1 <- vifstep(FQ1_limpio, th = 5)
+varvifffq1 <- viffq1@results$Variables
+comFQICT1 <- subset(FQ1_limpio,select=varvifffq1) 
+knitr::kable(comFQICT1)
+```
+
+**Tabla 2.** variables fisicoquimicas con menor multicolinealidad (VIF\<5) para el año 2023
+
+```{r}
+#PARTE 1 SELECCION DE VARIABLES CON MENOR MULTICOLINEALIDAD
+viffq2 <- vifstep(FQ2_limpio, th = 5)
+#valores del vif para las varoables adecuadas
+#nombres de variables con vif<5
+varvifffq2 <- viffq2@results$Variables
+#datos de variables con vif<5
+comFQICT2 <- subset(FQ2_limpio,select=varvifffq2)
+#matriz de datos con las variables ambientales vif<5
+
+knitr::kable(comFQICT2)
+```
+
+```{r}
+# PARTE 2: determinacion del gradiente biologico
+#Transformación de datos biológicos, correspondientes a los promedios de las abundancias de cada taxón (X) por estación a Log10 (X + 
+logspp1 <- log(ICT1 + 1)
+logspp2 <- log(ICT2 + 1)
+varict1dca <- decorana(logspp1,iweigh = 1)
+varict2dca <- decorana(logspp2,iweigh = 1)
+#usa ACC por se los valores del DAC1 3.1118 >2
+# se usa ACC por se los valores del DAC1 2.4701 >2
+```
+
+```{r}
+AmbTrans1 <- decostand(comFQICT1,"range",MARGIN = 2)
+CCA_ICE1 <- cca(logspp1~Acidez+Cloruros+Alcalinidad+Sulfatos+Fosfatos+Amonio,data=AmbTrans1)
+plot(CCA_ICE1)
+
+```
+
+**Figura 1.** Analisis de correspondencia canonica para el año 2021
+
+```{r}
+#PARTE 3: determinacion del gradiente ambiental
+
+AmbTrans2 <- decostand(comFQICT2,"range",MARGIN = 2)
+
+
+CCA_ICE2 <- cca(logspp2~Acidez+Cloruros+Alcalinidad+Sulfatos+Nitratos+NitrogenoT+Amonio,data=AmbTrans2)
+
+plot(CCA_ICE2)
+```
+
+**Figura 2.** Analisis de correspondencia canonica para el año 2023
+
+**Tabla 2.** Valores por sitio del gradiente ambiental. escala del 1-10 (menor calidad, mayor calidad respectivamente) para el año 2021
+
+```{r}
+x1 <-(CCA_ICE1$CCA$u[,1])
+ACC1Scale <- scales::rescale(x1, to = c(1, 10)) #reescala los puntajes extraidos en la linea anterior ed 1 a 10
+knitr::kable(ACC1Scale)
+
+```
+
+**Tabla 3.** Valores por sitio del gradiente ambiental. escala del 1-10 (menor calidad, mayor calidad respectivamente) para el año 2023
+
+```{r}
+x2 <-(CCA_ICE2$CCA$u[,1])
+ACC2Scale <- scales::rescale(x2, to = c(1, 10))
+# presenta los valores obtenidos del gradiente ambiental por sitio
+knitr::kable(ACC2Scale)
+```
+
+**Tabla 4.** Valores optimos (Optima) y de tolerancia (Tolerances) por especies para el año 2021
+
+```{r}
+fit1 <- WA(logspp1,ACC1Scale, tolDW = TRUE)
+valores1 <- fit1$coefficients
+knitr::kable(valores1)
+
+```
+
+**Tabla 5.** Valores optimos (Optima) y de tolerancia (Tolerances) por especies para el año 2023
+
+```{r}
+# PARTE 4: estimacion del ICE para cada sitio
+
+# fit2 <- WA(logspp2,ACC2Scale, tolDW = TRUE) # hay col 2, 4 y 9 con ceros, se acomoda a logspp22
+# Ver cuales especies tienen abundancia total = 0
+# Eliminar columnas con suma cero
+logspp22 <- logspp2[, colSums(logspp2) > 0]
+# Verificar cuantas especies quedaron 
+# Ahora si correr WA
+fit2 <- WA(logspp22, ACC2Scale, tolDW = TRUE)
+
+#valores optimos 
+valores2 <- fit2$coefficients
+knitr::kable(valores2)
+
+```
+
+**Tabla 6.** Valores del ICE para cada estacion de muestreo del año 2021
+
+```{r}
+val1 <- as.matrix(t(fit1$coefficients))
+abtransp1 <- as.data.frame(t(logspp1))
+#2021
+numerador1 <- as.matrix(val1[1,]*val1[2,])*abtransp1
+denominador1 <- as.matrix(val1[2,])*abtransp1
+ICE1 <- colSums(numerador1)/colSums(denominador1)
+knitr::kable(ICE1)
+
+```
+
+**Tabla 7.** Valores del ICE para cada estacion de muestreo del año 2023
+
+```{r}
+#obtener valores de ICE
+val2 <- as.matrix(t(fit2$coefficients))
+abtransp2 <- as.data.frame(t(logspp22))
+#procede a calcular el ICE
+
+#2023
+numerador2 <- as.matrix(val2[1,]*val2[2,])*abtransp2
+denominador2 <- as.matrix(val2[2,])*abtransp2
+ICE2 <- colSums(numerador2)/colSums(denominador2)
+knitr::kable(ICE2)
+```
+
+```{r}
+#PARTE 5: agrupamiento de los sitios
+variprinc1 <- comFQICT1[1,]
+dataICE1  <- cbind(variprinc1,ICE1) #union de la variable ambiental y los valores ICE en una tabla
+
+clusteraverage1 <- hclust(dist(dataICE1), method = "average")
+# --- Dendrograma M1 (2021) ---
+fviz_dend(clusteraverage1,
+          cex   = 0.5,
+          main  = "Clustering 2021",
+          horiz = TRUE) +
+  scale_y_continuous(
+    "Dlink",
+    sec.axis = sec_axis(~ . / max(clusteraverage1$height) * 100,
+                        name = "(Dlink/Dmax)*100")
+  ) +
+  geom_hline(
+    yintercept = clusteraverage1$height[length(clusteraverage1$height) - (3 - 1)],
+    linetype   = "dashed",
+    color      = "black"
+  )
+```
+
+**Figura 3**. Dendograma que relaciona la Acidez contra el ICE para el año 2021
+
+```{r}
+
+#clustering
+variprinc2<- comFQICT2[1,]
+dataICE2<- cbind(variprinc2,ICE2)
+clusteraverage2 <- hclust(dist(dataICE2), method = "average")
+
+
+
+# --- Dendrograma M2 (2023) ---
+fviz_dend(clusteraverage2,
+          cex   = 0.5,
+          main  = "Clustering 2023",
+          horiz = TRUE) +
+  scale_y_continuous(
+    "Dlink",
+    sec.axis = sec_axis(~ . / max(clusteraverage2$height) * 100,
+                        name = "(Dlink/Dmax)*100")
+  ) +
+  geom_hline(
+    yintercept = clusteraverage2$height[length(clusteraverage2$height) - (3 - 1)],
+    linetype   = "dashed",
+    color      = "black"
+  )
+
+```
+
+**Figura 4**. Dendograma que relaciona la Acidez contra el ICE para el año 2023
+
+```{r}
+cluster1 <- cutree(clusteraverage1,k=3)
+datarangos1 <- as.data.frame(cbind(cluster1,ICE1))
+datarangos1 %>%group_by(cluster1)%>%summarise(media = mean(ICE1),DE =sd(ICE1), min = min(ICE1), MAX= max(ICE1), n = n())
+
+```
+
+**Tabla 8.** Estimaciones de la media, desviacion estandar, minimo y maximo del valor del ICE en cada sitio para el año 2021
+
+```{r}
+#PARTE 6
+#  estimaciones de media, desviación estándar, mínimo y máximo del valor ICE en cada uno de los grupos que se consideren conformados
+cluster2 <- cutree(clusteraverage2,k=3)
+datarangos2 <- as.data.frame(cbind(cluster2,ICE2))
+
+datarangos2 %>%group_by(cluster2)%>%summarise(media = mean(ICE2),DE =sd(ICE2), min = min(ICE2), MAX= max(ICE2), n = n())
+
+
+```
+
+**Tabla 9.** Estimaciones de la media, desviacion estandar, minimo y maximo del valor del ICE en cada sitio para el año 2023
+
+## Referencias
+
+1.  Bazin, J., van der heijden, A., de la Loma Gonzáles, B., Waterloo, M., & van Meijeren, S. (2022). Evaluación del estado actual de las cuencas del Río Frío y del Río Sevilla (N. Herrera Jiménez & T. de Klein, Trads; Reporte No. 211296). Netherlands Enterprise Agency (RVO). https://resiliencebv.com/wp-conten/uploads/2024/08/2.-Magdalena-CurrentBasinState-Report-final-SP.pdf
+
+2.  Blanco Cervantes, C. M., & Blanco-Cervantes, G. (2023). Composición y estructura de la fauna íctica del tramo bajo del río Gaira, Sierra Nevada de Santa Marta (SNSM), Caribe colombiano. Actualidades Biológicas, 45(119), 1–16. <https://doi.org/10.17533/udea.acbi/v45n119a01> 
+
+3.  Blanco Cervantes, C., & Blanco-Cervantes, G. (2022). Estructura y composición de la ictiofauna presente en el tramo bajo del río Córdoba, Sierra Nevada de Santa Marta (SNSM), Caribe Colombiano. Revista de La Academia Colombiana de Ciencias Exactas, Fisicas y Naturales, 46(178), 137–153. <https://doi.org/10.18257/raccefy> 
+
+4.  Chalar, G., Arocena, R., Pacheco, J. P., & Fabián, D. (2011). Trophic assessment of streams in Uruguay: A Trophic State Index for Benthic Invertebrates (TSI-BI). *Ecological Indicators*, *11*(2), 362–369. https://doi.org/10.1016/j.ecolind.2010.06.004
+
+5.  Esselman, P. C., Freeman, M. C., & Pringle, C. M. (2006). Fish-assemblage variation between geologically defined regions and across a longitudinal gradient in the Monkey River Basin, Belize. Journal of the North American Benthological Society, 25(1), 142–156. https://doi.org/10.1899/08873593(2006)25
+
+6.  Forero, L. C., Longo, M., John Jairo, R., & Guillermo, C. (2014). Índice de calidad ecológica con base en macroinvertebrados acuáticos para la cuenca del río Negro (ICERN-MAE), Colombia. *Revista de biologia tropical*, *62 Suppl 2*, 233–247. https://doi.org/10.15517/rbt.v62i0.15790
+
+7.  Fundación Pro-Sierra Nevada de Santa Marta, Prosierra. Recuperado de [Prosierra \| Fundación Pro-Sierra Nevada de Santa Marta](https://www.prosierra.org/)
+
+8.  García-Alzate, C. A. (2007). Análisis fisicoquímico y biológico comparado en dos Quebradas de alta montaña neotropical.
+
+9.  Guzman-Soto, C. J. y Tamaris-Turizo, C. E. (2026). Guía para el cálculo del índice de calidad ecológica (ICE) en el software R. *Intropica*, 21(1).
+
+10. Haase, R., y Nolte, U. (2008). The invertebrate species index (ISI) for streams in southeast Queensland, Australia. Ecological Indicators, 8(5), 599–613
+
+11. Hernández, A., Ríos-Pulgarín, M., Acosta, C., Palacio-Baena, J. y Álvarez-Moreno, L. (2020). Índice de calidad ecológica y gestión hídrica en tres ecosistemas de Colombia. Revista de Biología Tropical, 68(4), 1337–1351. <https://doi.org/10.15517/rbt.v68i4.43552>
+
+12. Juggins, S, (2022) rioja: Analysis of Quaternary Science Data, R package version (1,0-5). <https://cran,r-project,org/package=rioja>
+
+13. Kassambara Ay Mundt F (2020), factoextra: Extract and Visualize the Results of Multivariate Data Analyses, R package version 1,0,7, <https://cran,r-project,org/package=factoextra>
+
+14. Oksanen J, Simpson G, Blanchet F, Kindt R, Legendre P, Minchin P, O’Hara R, Solymos P, Stevens M, Szoecs E, Wagner H, BarbourM, Bedward M, Bolker B, Borcard D, Carvalho G, Chirico M, De Caceres M, Durand S, Evangelista H, FitzJohn R, Friendly M, Furneaux B, Hannigan G, Hill M, Lahti L, McGlinn D, Ouellette M, Ribeiro Cunha E, Smith T, Stier A, Ter Braak C. y Weedon J (2022), vegan: Community Ecology Package, R package version 2,6-4. <https://cran,r-project,org/package=vegan>
+
+15. Parada, G., Zarate, E., Arevalo, D., & Kuiper, D. (2015). Evaluación de Riesgos y Oportunidades de Agua para las cuencas de los ríos Frío y Sevilla en "La Zona Bananera" Colombia.
+
+16. Quiñones, E. S. (2022). *Influencia de la calidad ambiental en la dinámica del ensamblaje de peces de interés comercial en la Bahía de Tumaco, Pacífico colombiano*. Edu.Co. Retrieved June 25, 2026, from https://bffrepositorio.unal.edu.co/server/api/core/bitstreams/d321333c-ce3d-4443-83bb-13afb02a8195/content
+
+17. R Core Team (2026). \_R: A Language and Environment for Statistical Computing\_. R Foundation for Statistical Computing, Vienna, Austria. \<https://www.R-project.org/\>.
+
+18. Wickham, H**.**, Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund, G., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T. L., Miller, E., Bache, S. M., Müller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., Takahashi, K., Vaughan, D., Wilke, C., Woo, K. y Yutani, H. (2019). Welcome to the tidyverse. *Journal of Open Source Software*, 4(43), 1686. <https://doi.org/10.21105/joss.01686>
