@@ -1,7 +1,9 @@
 ---
 title: "Proyecto de aula"
 author: "Ramos-Barros Jostyn Rafael"
-format: html
+format:
+  html:
+    css: styles.css
 editor: visual
 # bibliography:
 #   - references.bib
@@ -38,9 +40,9 @@ Los datos fueron proporcionados por 2 salidas de campo en los años 2021 y 2023 
 
 ### Analisis de datos
 
-para el calculo del índice de Calidad Ecológica (ICE) se siguió la metodología propuesta por Chalar et al. (2011), Forero et al. (2014) y Hernández et al. (2020), ejecutando todos los procedimiento en el software R, versión xxx, siquiendo la guía de Guzman-Soto y Tamaris-Turizo (2026), mediante los paquetes *usdm, vegan* (Oksanen et al., 2022), *scales, rioja* (Juggins, 2022), *factoextra* (Kassambara & Mundt, 2020) y *tydiverse (*Wickham et al., 2019).
+Para el calculo del índice de Calidad Ecológica (ICE) se siguió la metodología propuesta por Chalar et al. (2011), Forero et al. (2014) y Hernández et al. (2020), ejecutando todos los procedimiento en el software R, versión 4.x (R Core Team, 2026) siquiendo la guía de Guzman-Soto y Tamaris-Turizo (2026). Para la lectura y manejo de datos se emplearon los paquetes *readxl* y *Tidyverse* (Wickham et al., 2019); para la selección de variables ambientales *usdm* y *scales* (Wickham & Seidel, 2022); ordenación y calibración biologica, *vegan* (Oksanen et al., 2022) y *rioja* (Juggins, 2022)y para la visualizacion de resultados, *factoextra* (Kassambara & Mundt, 2020), *ggplot2*, *ggrepel* y *corrplot*
 
-se aplico un analisis de Factor de inflación de varianza (VIF) con la funcion *Vifstep* del paquete *usdm* (umbral VIF\<5) para eliminar variables fisicoquimcias redundantes para cada año. las matrices de abundancia biologica fueron transformadas a log(x+1) y se realizó un Análisis de Correspondencia sin tendencia (DCA) con la función decorana del paquete *vegan* para determinar el modelo de ordenación adecuado. La lontidus de gradiente fue \>2 por lo que se realizo un ACC para ambos casos. Las variables fisicoquimicas fueron previamente estandarizadas al rango 0-1 con la funcion decostand, y los puntajes de los sitios en el primer eje del ACC fueron reescalados entre 1 y 10 con la funcion *rescale* del paquete *scales*, donde 1 corresponde a la menor calidad ecologica y 10 a la mejor.
+Se aplico un analisis de Factor de inflación de varianza (VIF) con la funcion *Vifstep* del paquete *usdm* (umbral VIF\<5) para eliminar variables fisicoquimcias redundantes para cada año. se le aplico un test de normalidad para determinar que coeficiente de correlacion aplicar con el paquete *corrplot*. las matrices de abundancia biologica fueron transformadas a log(x+1) y se realizó un Análisis de Correspondencia sin tendencia (DCA) con la función decorana del paquete *vegan* para determinar el modelo de ordenación adecuado. Las variables fisicoquimicas fueron previamente estandarizadas al rango 0-1 con la funcion decostand, y los puntajes de los sitios en el primer eje del modelo lineal o unimodal fueron reescalados entre 1 y 10 con la funcion *rescale* del paquete *scales*, donde 1 corresponde a la menor calidad ecologica y 10 a la mejor.
 
 Se estimaron los valores optimos y de tolerancia de cada taxon mediante un modelo de promedios ponderados (WA) con la funcion *WA* del paquete *rioja*, y los valores del ICE por estacion se calcularon siguendo la ecuación (1) de Haase y Nolte (2008):
 
@@ -50,9 +52,19 @@ Donde *OPi* es el valor óptimo, *TOi* la tolerancia y *ABi* la abundancia trans
 
 los valores del ICE fueron agrupados mediante un analisis de clúster jerárquico con el metodo de enlace promedio y distacia euclidiana (hclust), visualizado con el paquete *factoextra*, definiendo tres categorias de caliad ecologica: mala, regular y buena. los rangos de cada categoria se estableceiron a partir de valores minimos y maximos del ICE dentro de cada grupo (Forero et al., 2014).
 
-## RESULTADOS
+## RESULTADO Y DISCUSIÓN
+
+La composición de la comunidad de peces fue de 11 especies con 1180 individuos distribuidos en 2 ordenes y 5 familias. Para el analísis del 2023 solo se utilizarón solamente 8 especies por falta de datos; *Microgenys minuta, Rineloricaria magdalenae, Roeboides dayi, Sturisomatichthys aureus, Sturisomatichthys leightoni, Trichomycterus nigromaculatus, Leptoancistrus sp* y *Trichomycterus sp,* para el analisis de 2021 se utilizaron todas las especies siendo *Cordylancistrus setosus, Rhamdia guatemalensis y Trachelyopterus insignis* las que no incluye el modelo de 2023.
+
+De las 20 variables ambientales tomadas para el estudio, 6 fueron incluidas en el modelo de 2021, y 7 para el modelo de 2023. La correlacion de Spearman mostros que hay una correlacion fuerte (R \> 0.70) dentro de cada bloque temático (temperatura, mineralización, oxigeno y nutrientes). De cada bloque se conservo unicamente la variable con mayor relevancia biólogica o ambiental para el sistema de estudio, excluyendo aquellas cuyo comportamiento era explicado por otras; el bloque de temperatura demostro altas correlaciones entre si (R = 0.89 - 0.99 en 2021; R = 0.82 - 0.93 en 2023), para el bloque de oxigeno, el oxígeno disuelto y el porcentaje de saturación de oxígeno mostraron una correlación fuerte (R = 0.88 en 2021; R = 0.77 en 2023), por lo que estas no seincluyeron en el modelo. El bloque de mineralización, la condcutividad presentó una correlación alta con la alcalinidad (R= 0.92 en 2021; R = 0.73 en 2023), la dureza (R = 0.76 en 2021; R = 0.93 en 2023) y el CO2 (R = 0.72 en 2021; R = 0.73 en 2023), dado que estas tres explican un comportamiento redundante se asociaron a la alcalinidad como representante de este bloque. Para el bloqeu de nutrientes, el nitrogeno total mostro una correlacion fuerte con el amonio (R = 0.74 en 2021) y con el CO2 (R = 0.70 en 2021; R = 0.75 en 2023), se priorizo el amonio. Para el 2023 el nitrogeno total y los nitratos no mostraron correlacion fuerte por lo que se mantuvieron como variables independientes.
+
+Las variables acidez, cloruros y sulfatos no mostraron correlaciones fuertes (R \< 0.70) con ninguna otra variable en ambos años, por lo que se conservaron sin necesidad de exclusión por colinealidad. sobre el conjunto reducido de este filtro se le aplico un analisis de Factor de Inflación de Varianza (VIF\<5), confirmando la ausencia de colinealidad remanente entre las variables finales apliacadas al modelo en cada año (Tabla 1).
+
+La prueba de normaliad de Shapiro-Wilk aplicada a las variables fisicoquimicas seleccionada mediante el analisis VIF (umbral \<5) evidencio desviaciones significativas de la normalidad (p\<0.05) en la mayoria de las variables para ambos años (Tabla 1), por lo cual se utilizo el coeficiente de correlacion de Spearman para relacionarlas con el Índice de Calidad Ecológica (ICE). para el año 2021, la alcalinidad presentó la correlación más fuerte y significativa con el ICE (rho = -0.886, p = 0.0001), mientras que para el 2023 fue el nitrato la variable con mayor asociación (rho = -0.776, p = 0.003). Con base en estos resultados, la alcalinidad y los nitratos se escogieron como variables de referencia para contruir las categorias de calidad ecólogica de 2021 y 2023, respectivamente.
 
 ```{r}
+#| echo: false
+#| output: false
 library(readxl)
 read_excel("datos decentes.xlsx")
 library(readxl)
@@ -75,9 +87,13 @@ library(factoextra)
 library(usdm)
 library(tidyr)
 library(tidyverse)
-```
+library(ggplot2)
+library(ggrepel)
+library(dplyr)
+library(tibble)
+library(stringr)
+library(kableExtra)
 
-```{r}
 FQ1_limpio <- data.frame(
   lapply(FQ1, function(col) {
     as.numeric(gsub(",", ".", as.character(col), fixed = TRUE))
@@ -94,247 +110,599 @@ FQ2_limpio <- data.frame(
 )
 ```
 
-**Tabla 1.** variables fisicoquimicas con menor multicolinealidad (VIF\<5) para el año 2021
+**Tabla 1.** variables fisicoquimicas con menor multicolinealidad (VIF\<5) para ambos años. 2021 cuenta con 6 variables mientras que 2023 cuenta con 7 variables fisicoquimicas
 
 ```{r}
-viffq1 <- vifstep(FQ1_limpio, th = 5)
-varvifffq1 <- viffq1@results$Variables
-comFQICT1 <- subset(FQ1_limpio,select=varvifffq1) 
-knitr::kable(comFQICT1)
+
+viffq2021 <- vifstep(FQ1_limpio, th = 5)
+varv2021 <- viffq2021@results$Variables
+viffq2023 <- vifstep(FQ2_limpio, th = 5)
+varv2023 <- viffq2023@results$Variables
+comFQICT2021 <- subset(FQ1_limpio, select=varv2021)
+comFQICT2023 <- subset(FQ2_limpio,select=varv2023)
+
+
+
+tabla_vif_2021 <- viffq2021@results %>% rename(VIF_2021 = VIF)
+tabla_vif_2023 <- viffq2023@results %>% rename(VIF_2023 = VIF)
+
+tabla_comparativa <- full_join(tabla_vif_2021, tabla_vif_2023, by = "Variables") %>%
+  rename(Variable = Variables)
+
+kable(tabla_comparativa, digits = 2,
+      col.names = c("Variable", "2021", "2023"),
+      caption = "Comparación de VIF por año") %>%
+  kable_styling(bootstrap_options = c("striped", "bordered"), full_width = FALSE) %>%
+  row_spec(0, bold = TRUE, background = "grey", color = "black")
+
 ```
 
-**Tabla 2.** variables fisicoquimicas con menor multicolinealidad (VIF\<5) para el año 2023
-
 ```{r}
-#PARTE 1 SELECCION DE VARIABLES CON MENOR MULTICOLINEALIDAD
-viffq2 <- vifstep(FQ2_limpio, th = 5)
-#valores del vif para las varoables adecuadas
-#nombres de variables con vif<5
-varvifffq2 <- viffq2@results$Variables
-#datos de variables con vif<5
-comFQICT2 <- subset(FQ2_limpio,select=varvifffq2)
-#matriz de datos con las variables ambientales vif<5
+#| echo: false
+#| output: false
+#----------------resivar normalidad------------
+# Prueba de normalidad por variable (Shapiro-Wilk)
+sapply(comFQICT2021, function(x) shapiro.test(x)$p.value) # usar spearman
+sapply(comFQICT2023, function(x) shapiro.test(x)$p.value) # usar spearman
 
-knitr::kable(comFQICT2)
+#correlacion de variables
+matriz_cor1 <- cor(FQ1_limpio[, sapply(FQ1_limpio, is.numeric)], method = "spearman")
+matriz_cor2 <- cor(FQ2_limpio[, sapply(FQ2_limpio, is.numeric)], method = "spearman")
+
+
 ```
 
 ```{r}
 # PARTE 2: determinacion del gradiente biologico
 #Transformación de datos biológicos, correspondientes a los promedios de las abundancias de cada taxón (X) por estación a Log10 (X + 
-logspp1 <- log(ICT1 + 1)
-logspp2 <- log(ICT2 + 1)
-varict1dca <- decorana(logspp1,iweigh = 1)
-varict2dca <- decorana(logspp2,iweigh = 1)
-#usa ACC por se los valores del DAC1 3.1118 >2
-# se usa ACC por se los valores del DAC1 2.4701 >2
+
+logspp2021 <- log(ICT1 + 1)
+logspp2023 <- log(ICT2 + 1)
+varict2021dca <- decorana(logspp2021,iweigh = 1)
+varict2023dca <- decorana(logspp2023,iweigh = 1) 
+
+AmbTrans2021 <- decostand(comFQICT2021,"range",MARGIN = 2)
+CCA_ICE1 <- cca(logspp2021~Acidez+Cloruros+Alcalinidad+Sulfatos+Fosfatos+Amonio,data=AmbTrans2021)
+AmbTrans2023 <- decostand(comFQICT2023,"range",MARGIN = 2)
+CCA_ICE2 <- cca(logspp2023~Acidez+Cloruros+Alcalinidad+Sulfatos+Nitratos+NitrogenoT+Amonio,data=AmbTrans2023)
+
+plot_ordenacion <- function(modelo, titulo = "", tipo_eje = "CCA") {
+  
+  ## --- Scores (funciona igual parcca) ---
+  sitios <- as.data.frame(scores(modelo, display = "sites", scaling = 2)) %>%
+    rownames_to_column("Sitio")
+  
+  especies <- as.data.frame(scores(modelo, display = "species", scaling = 2)) %>%
+    rownames_to_column("Taxon") %>%
+    mutate(Genero = word(Taxon, 1))
+  
+  ambiente <- as.data.frame(scores(modelo, display = "bp", scaling = 2)) %>%
+    rownames_to_column("Variable")
+  
+  ## --- Nombres de columnas de eje (RDA1/RDA2 o CCA1/CCA2 según el modelo) ---
+  eje1 <- names(sitios)[2]
+  eje2 <- names(sitios)[3]
+  
+  ## --- % varianza explicada (constrained) por eje ---
+  eig_restr <- modelo$CCA$eig
+  var_total <- sum(modelo$CA$eig, modelo$CCA$eig)
+  var_exp   <- round(100 * eig_restr / var_total, 1)
+  
+  ## --- Reescalar flechas ambientales al tamaño de la nube de puntos ---
+  rango_pts <- max(abs(c(sitios[[eje1]], sitios[[eje2]],
+                         especies[[eje1]], especies[[eje2]])))
+  rango_amb <- max(abs(c(ambiente[[eje1]], ambiente[[eje2]])))
+  mult <- 0.85 * rango_pts / rango_amb
+  ambiente <- ambiente %>%
+    mutate(across(c(all_of(eje1), all_of(eje2)), ~ . * mult))
+  
+  ## --- Gráfico ---
+  ggplot() +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "grey60") +
+    geom_vline(xintercept = 0, linetype = "dashed", color = "grey60") +
+    
+    # Sitios
+    geom_point(data = sitios, aes(.data[[eje1]], .data[[eje2]]),
+               shape = 16, color = "black", size = 2.3) +
+    geom_text_repel(data = sitios, aes(.data[[eje1]], .data[[eje2]], label = Sitio),
+                    size = 3, color = "grey25", max.overlaps = Inf,
+                    segment.size = 0.2, segment.color = "grey60",
+                    box.padding = 0.3, min.segment.length = 0) +
+    
+    # Especies (taxones), un color por género
+    geom_point(data = especies, aes(.data[[eje1]], .data[[eje2]], color = Genero),
+               size = 2.6) +
+    geom_text_repel(data = especies, aes(.data[[eje1]], .data[[eje2]],
+                                         label = Taxon, color = Genero),
+                    size = 3, fontface = "italic", max.overlaps = Inf,
+                    segment.size = 0.2, box.padding = 0.35,
+                    min.segment.length = 0, show.legend = FALSE) +
+    
+    # Variables ambientales
+    geom_segment(data = ambiente, aes(x = 0, y = 0,
+                                      xend = .data[[eje1]], yend = .data[[eje2]]),
+                 arrow = arrow(length = unit(0.2, "cm")),
+                 color = "black", linewidth = 0.6) +
+    geom_text_repel(data = ambiente, aes(.data[[eje1]], .data[[eje2]], label = Variable),
+                    color = "black", fontface = "bold", size = 3.3,
+                    max.overlaps = Inf, min.segment.length = 0) +
+    
+    scale_color_viridis_d(option = "turbo", name = "Género") +
+    labs(title = titulo,
+         x = paste0(eje1, " (", var_exp[1], "%)"),
+         y = paste0(eje2, " (", var_exp[2], "%)")) +
+    theme_bw(base_size = 12) +
+    theme(panel.grid = element_blank(),
+          legend.text = element_text(face = "italic"))
+}
+```
+
+El análisis de DCA dio como resultado que se debe utilizar un modelo unimodal, debido a que la longitud del eje tuvo valores por encima de 2 (Leps & Smilauer, 2010) para el año 2021 y 2023 (3.1118 y 2.4701, respectivamente). Los dos primeros ejes obtuvieron valores propios altos; 0.62, 0.45 para 2021 y 0.56, 0.49 para 2023. Para el año 2021, realizado con las variables Acidez, Cloruros, Alcalinidad, Sulfatos, Fosfatos y Amonio se explico el 74.4% de la inercia total (1.500 de 2.016), con los dos primeros ejes canonicos (CCA1 y CCA2) concentrando el 71.9% de la varianza explicada. Para el año 2023, el CCA realizado con las variables Acidez, Cloruros, Alcalinidad, Sulfatos, Nitratos, Nitrogeno total y Amonio explico el 81.8% de la inercia total (1.388 de 1.697), siendo tambien los dos primeros ejes que concentraron la mayor proprocion de la varianza explicada por el modelo. En ambos años las variables fisicoquimicas evaluadas mostraron un alto poder explicativo sobre la composicion íctica ( 74.4% en 2021 y 81-8% en 2023), siendo levemente superior en el segundo periodo de muestreo.
+
+El Analisis de Correspondencia Canonica para el año 2021 (Fig.1) reveló que los dos primeros ejes explican el 53.6% de la varianza total en la relación entre las variables ambeintales y la cominudad de peces (CCA1: 30.8%, CCA2: 22.8%). El primer eje canonico (CCA1) estuvo fuertemente condicionado por un gradiente de salinidad y alcalinidad en su etremo negativo. Los Cloruros ejercieron la mayor influencia sobre este eje, mostrando una robusta correlacion negativa (R = -0.74), seguidos por la Alcalinidad (R =-0.56). En contraste las variables asociadas al lado positivo mostraron fuerzas de asociacion lineales mas discretas, destacando ligeramente los Sulfatos (R = 0.24) y el Amonio (R = 0.16), cuyos vectores se proyectan hacia la derecha. El segundo eje (CCA2) estuvo definido en sus extremos por nutrientes y el pH. El amonio (R = 0.33) y la Acidez (R = 0.26) marcaron la tendencia en el extremo positivo del eje. Por otra parte, el extremo negativo de CCA2 estuvo determinado principalmente por los Cloruros (R = -0.45), la Acalinidad (R = -0.31) y los Fosfatos (R = -0.27).
+
+El CCA segrega las estaciones y las especies en respuesta a los gradientes ambientales dominantes: la Estación 8 se posiciona de forma aislada en el cuadrante superior izquierdo debido a su asociación con el gradiente de Acidez, vinculándose estrechamente con *Trichomycterus nigromaculatus* y *Leptoancistrus sp.* (Ibarra-Trujillo & García-Alzate, 2023); en contraposición, el conglomerado de las Estaciones 7, 9, 10, 11 y 12 se desplaza hacia el cuadrante superior derecho bajo la influencia del vector de Amonio, donde se asocia de manera exclusiva *Trichomycterus sp*. En el sector inferior izquierdo, fuertemente influenciado por los Cloruros y la Alcalinidad, se nuclean de manera compacta las estaciones 1, 2, 3, 4 y 5, albergando la mayor diversidad del muestreo con especies como *Cordylancistrus setosus*, *Sturisomatichthys leightoni*, *S. aureus*, *Roeboides dayi*, *Rhamdia guatemalensis* y *Microgenys minuta*. Finalmente, la Estación 6 se segrega de este grupo hacia el extremo inferior del biplot, alineándose con el incremento de Fosfatos y la presencia exclusiva de *Trachelyopterus insignis*, mientras que *Rineloricaria magdalenae* se sitúa en una posición central, reflejando condiciones generalistas o intermedias en el sistema.
+
+```{r}
+p_cca2021 <- plot_ordenacion(CCA_ICE1, titulo = "CCA 2021")
+print(p_cca2021)
+
+
 ```
 
 ```{r}
-AmbTrans1 <- decostand(comFQICT1,"range",MARGIN = 2)
-CCA_ICE1 <- cca(logspp1~Acidez+Cloruros+Alcalinidad+Sulfatos+Fosfatos+Amonio,data=AmbTrans1)
-plot(CCA_ICE1)
-
+#| echo: false
+#| output: false
+sitios2021 <- scores(CCA_ICE1, display = "sites", scaling = 2)
+for (v in c("Acidez","Cloruros","Alcalinidad","Sulfatos","Fosfatos","Amonio")) {
+  r1 <- cor(sitios2021[,"CCA1"], AmbTrans2021[[v]], method = "spearman")
+  r2 <- cor(sitios2021[,"CCA2"], AmbTrans2021[[v]], method = "spearman")
+  cat(v, " CCA1 r=", round(r1,2), " CCA2 r=", round(r2,2), "\n")
+}
 ```
 
-**Figura 1.** Analisis de correspondencia canonica para el año 2021
+**Figura 1.** Grafico del modelo lineal CCA (Analisis de correspondencia canonica) para el año 2021
+
+El Análisis de Correspondencia Canónica (CCA) para el año 2023 (Fig. 2) reveló que los dos primeros ejes explican el 62.8% de la variación total en la relación entre variables ambienteales y la comunidad de peces (CCA1: 33.4%, CCA2: 29.4%). El primer eje canónico (CCA1) está determinado principalmente por un gradiente de salinidad y nutrientes. En su extremo negativo, los Cloruros ejercen la mayor influencia con una fuerte correlación negativa (R = -0.82). En contraposición, el extremo positivo está dominado por el bloque de nutrientes, donde los Nitratos representan la variable con el vector de mayor longitud y el mayor peso explicativo sobre el eje (R = 0.72). Aunque el Nitrógeno Total (R = 0.20) y los Sulfatos (R = 0.20) presentan correlaciones lineales más bajas con CCA1, sus vectores se orientan en la misma dirección positiva del eje, sumándose al gradiente de enriquecimiento de nutrientes. El segundo eje (CCA2) corresponde a uun gradiente de pH y amortiguación. El extremo positivo esta feurtemente definido por la Alcalinidad (R = 0.72), mientras que el extremo negativo esta determinado por la Acidez (R = -0.77). Adicionalmente, los Sulfatos (R 0 0.63) y los Nitratos (R = 0.53) muestran una importanye proyección positiva sobre este segundo eje, lo que explica la inclinación diagonal de sus vectores hacia el cuadrante superior derecho.
+
+Las especies y las estaciones se segregan en tres grupos principales segun su asociacion con los gradientes ambientales: la Estación 8 se aísla en el cuadrante superior izquierdo en respuesta al gradiente de Alcalinidad, asociándose de forma exclusiva con *Trichomycterus nigromaculatus* y *Leptoancistrus sp.*; en contraposición, el bloque de las Estaciones 1 a la 7 se ordena en el cuadrante superior derecho en el sentido del incremento de los Nitratos y Sulfatos, concentrando a la mayor parte de la comunidad de peces como *Sturisomatichthys aureus*, *S. leightoni*, *Microgenys minuta* y el género *Roeboides*; finalmente, las Estaciones 9, 10, 11 y 12 forman un conglomerado en el cuadrante inferior izquierdo definido estrictamente por el vector de Acidez, donde se vincula directamente *Trichomycterus sp.*, mientras que la especie *Rineloricaria* se posiciona cerca del centro, exhibiendo un comportamiento generalista ante estas variables.
 
 ```{r}
 #PARTE 3: determinacion del gradiente ambiental
+p_cca2023 <- plot_ordenacion(CCA_ICE2, titulo = "CCA 2023")
+print(p_cca2023)
 
-AmbTrans2 <- decostand(comFQICT2,"range",MARGIN = 2)
-
-
-CCA_ICE2 <- cca(logspp2~Acidez+Cloruros+Alcalinidad+Sulfatos+Nitratos+NitrogenoT+Amonio,data=AmbTrans2)
-
-plot(CCA_ICE2)
 ```
 
-**Figura 2.** Analisis de correspondencia canonica para el año 2023
+```{r}
+#| echo: false
+#| output: false
 
-**Tabla 2.** Valores por sitio del gradiente ambiental. escala del 1-10 (menor calidad, mayor calidad respectivamente) para el año 2021
+sitios2023 <- scores(CCA_ICE2, display = "sites", scaling = 2)
+for (v in c("Acidez","Cloruros","Alcalinidad","Sulfatos","Nitratos","NitrogenoT","Amonio")) {
+  r1 <- cor(sitios2023[,"CCA1"], AmbTrans2023[[v]], method = "spearman")
+  r2 <- cor(sitios2023[,"CCA2"], AmbTrans2023[[v]], method = "spearman")
+  cat(v, " CCA1 r=", round(r1,2), " CCA2 r=", round(r2,2), "\n")
+}
+
+
+```
+
+**Figura 2.** Grafico del modelo unimodal CCA (analisis de correspondencia canonica) para el año 2023
 
 ```{r}
 x1 <-(CCA_ICE1$CCA$u[,1])
-ACC1Scale <- scales::rescale(x1, to = c(1, 10)) #reescala los puntajes extraidos en la linea anterior ed 1 a 10
-knitr::kable(ACC1Scale)
-
-```
-
-**Tabla 3.** Valores por sitio del gradiente ambiental. escala del 1-10 (menor calidad, mayor calidad respectivamente) para el año 2023
-
-```{r}
+ACC2021Scale <- scales::rescale(x1, to = c(1, 10)) #reescala los puntajes extraidos en la linea anterior ed 1 a 10
 x2 <-(CCA_ICE2$CCA$u[,1])
-ACC2Scale <- scales::rescale(x2, to = c(1, 10))
+ACC2023Scale <- scales::rescale(x2, to = c(1, 10))
 # presenta los valores obtenidos del gradiente ambiental por sitio
-knitr::kable(ACC2Scale)
-```
-
-**Tabla 4.** Valores optimos (Optima) y de tolerancia (Tolerances) por especies para el año 2021
-
-```{r}
-fit1 <- WA(logspp1,ACC1Scale, tolDW = TRUE)
-valores1 <- fit1$coefficients
-knitr::kable(valores1)
 
 ```
 
-**Tabla 5.** Valores optimos (Optima) y de tolerancia (Tolerances) por especies para el año 2023
+Los valores de optimos (Opi) y tolerancias (Toli) calculados (Tabla 2) apoyan los patrones de ordenamiento observados en los graficos del CCA (Fig. 1-2), donde se logran evidenciar cambios drasticos en la ecologia y estructura de la comunidad de peces entre ambos periodos. La dominancia del gradiente de nutrientes en 2023 se reflejó en un marcado incremento de los óptimos en especies como *Sturisomatichthys leightoni* (de 3.86 a 10.00), *S. aureus* (de 2.93 a 8.00), *Microgenys minuta* y *Roeboides dayi* (aprox 7.00), confirmando su acople al enriquecimiento del sistema (Ramírez et al., 2022). En contraste, la estacion 8 mantuvo condiciones estables de Alcalinidad, donde *Trichomycterus nigromaculatus* y *Leptoancistrus sp s*e consolidan como especies especialistas con los optimos mas bajos del estudio (1.00), destacando el aumento en la tolerancia de *Leptoancistrus sp.* (2.58) en 2023.
+
+Por otro lado, *Trichomycterus sp.* sufrió una restricción ecológica al pasar de asociarse al Amonio con el óptimo más alto en 2021 (8.41) a quedar confinado en 2023 al gradiente de Acidez (estaciones 9 a 12), reduciendo su óptimo (4.34) y tolerancia (0.76). Finalmente, las variaciones en la comunidad reafirman la reconfiguración ambiental: especialistas de 2021 como *Trachelyopterus insignis* (ligada a Fosfatos), *Cordylancistrus setosus* y *Rhamdia guatemalensis* no se registraron en 2023, mientras que *Rineloricaria magdalenae* mantuvo su óptimo constante (aprox 4.3) y cuadruplicó su tolerancia (a 1.59), consolidándose como la principal especie generalista.
+
+**Tabla 2.** Valores optimos (Optima) y de tolerancia (Tolerances) por especies para el año 2021 y 2023
 
 ```{r}
-# PARTE 4: estimacion del ICE para cada sitio
+fit2021 <- WA(logspp2021,ACC2021Scale, tolDW = TRUE)
+valores2021 <- fit2021$coefficients
 
 # fit2 <- WA(logspp2,ACC2Scale, tolDW = TRUE) # hay col 2, 4 y 9 con ceros, se acomoda a logspp22
 # Ver cuales especies tienen abundancia total = 0
 # Eliminar columnas con suma cero
-logspp22 <- logspp2[, colSums(logspp2) > 0]
-# Verificar cuantas especies quedaron 
+logspp20233 <- logspp2023[, colSums(logspp2023) > 0]
+# Verificar cuantas especies quedaron
 # Ahora si correr WA
-fit2 <- WA(logspp22, ACC2Scale, tolDW = TRUE)
+fit2023 <- WA(logspp20233, ACC2023Scale, tolDW = TRUE)
+valores2023 <- fit2023$coefficients
 
-#valores optimos 
-valores2 <- fit2$coefficients
-knitr::kable(valores2)
+#----------------Tabla-----------------------
+clasificacion <- data.frame(
+  Género   = c("Cordylancistrus setosus", "Microgenys minuta", "Rhamdia guatemalensis",
+              "Rineloricaria magdalenae", "Roeboides dayi", "Sturisomatichthys aureus",
+              "Sturisomatichthys leightoni", "Trachelyopterus insignis",
+              "Trichomycterus nigromaculatus", "Leptoancistrus sp.", "Trichomycterus sp."),
+  Orden   = c("Siluriformes","Characiformes","Siluriformes","Siluriformes","Characiformes",
+              "Siluriformes","Siluriformes","Siluriformes","Siluriformes","Siluriformes","Siluriformes"),
+  Familia = c("Loricariidae","Characidae","Heptapteridae","Loricariidae","Characidae",
+              "Loricariidae","Loricariidae","Auchenipteridae","Trichomycteridae",
+              "Loricariidae","Trichomycteridae")
+)
+
+tabla_val2021 <- as.data.frame(valores2021) %>%
+  rownames_to_column("Género") %>%
+  rename(Optima_2021 = Optima, Tolerancia_2021 = Tolerances)
+
+tabla_val2023 <- as.data.frame(valores2023) %>%
+  rownames_to_column("Género") %>%
+  rename(Optima_2023 = Optima, Tolerancia_2023 = Tolerances)
+tabla_final <- clasificacion %>%
+  left_join(tabla_val2021, by = "Género") %>%
+  left_join(tabla_val2023, by = "Género") %>%
+  select(Orden, Familia, Género, Optima_2021, Tolerancia_2021, Optima_2023, Tolerancia_2023) %>%
+  arrange(Orden, Familia, Género)
+
+kable(tabla_final, digits = 2,
+      col.names = c("Orden", "Familia", "Género", "Opi", "Toli", "Opi", "Toli"),
+      caption = "Valores óptimos y de tolerancia por taxón (WA), 2021-2023") %>%
+  kable_styling(bootstrap_options = c("bordered", "condensed"), full_width = FALSE) %>%
+  add_header_above(c(" " = 3, "2021" = 2, "2023" = 2),
+                   color = "black", background = "grey") %>%
+  row_spec(0, bold = TRUE, color = "black", background = "grey") %>%
+  column_spec(3, italic = TRUE) %>%
+  collapse_rows(columns = 1:2, valign = "top")
+
+
+
+
+
 
 ```
 
-**Tabla 6.** Valores del ICE para cada estacion de muestreo del año 2021
+El comportamiento espacial del índice de Calidad Ecológica (ICE) reveló una reestructuracion inversa entre los tramos del río para 2021 y 2023(Hernández et al., 2020; Forero et al., 2014). Durante 2021, la mayor calidad ecológica se concentró en el tramo comprendido por los sitios v7 y v9 a v12 (ICE; 6.69 - 6.85), mientras que el tramo v1 a v6 presentó valores reducidos (ICE: 3.78 - 4.76) (Tabla 3). Para el año 2023, este patrón se invirtió: el tramo v1 a v6 incfementó sustancialmante su calidad ecológica (ICE: 5.98 - 7.05) impulsando por la dinámica de nutrientes (Nitratos p = 0.717), mientras que los sitios v7 y v9 a v12 experimentaron una pérdida en su calidad (ICE: 4.96 - 5.11) asociada al sesgo de Acidez. Por su parte, la estación v8 se consolido como la localidad con la condición ecologica mas critica y persistente del estudio (ICE: 3.10 en 2021 y 2.80 en 2023), explicando su aislamiento en los análisis de ordenaçion y su seección exclusica por parte de los taxones de bajo óptimo ecológico (*Trichomycterus nigromaculatus* y *Leptoancistrus sp.*). Gutiérrez Guzmán et al, (2014b) afirma que un kg de cafe procesado contamina tanto como vertimientos de agua domestica, observando la relacion entre las altas concentraciones de acidez, esta reduce el pH de forma significativa, aumentando la acidez del cuerpo de agua.
+
+**Tabla 3.** Valores del ICE para cada estacion de muestreo del año 2021
 
 ```{r}
-val1 <- as.matrix(t(fit1$coefficients))
-abtransp1 <- as.data.frame(t(logspp1))
+val2021 <- as.matrix(t(fit2021$coefficients))
+abtransp2021 <- as.data.frame(t(logspp2021))
 #2021
-numerador1 <- as.matrix(val1[1,]*val1[2,])*abtransp1
-denominador1 <- as.matrix(val1[2,])*abtransp1
-ICE1 <- colSums(numerador1)/colSums(denominador1)
-knitr::kable(ICE1)
-
-```
-
-**Tabla 7.** Valores del ICE para cada estacion de muestreo del año 2023
-
-```{r}
-#obtener valores de ICE
-val2 <- as.matrix(t(fit2$coefficients))
-abtransp2 <- as.data.frame(t(logspp22))
-#procede a calcular el ICE
-
+numerador2021 <- as.matrix(val2021[1,]*val2021[2,])*abtransp2021
+denominador2021 <- as.matrix(val2021[2,])*abtransp2021
+ICE2021 <- colSums(numerador2021)/colSums(denominador2021)
 #2023
-numerador2 <- as.matrix(val2[1,]*val2[2,])*abtransp2
-denominador2 <- as.matrix(val2[2,])*abtransp2
-ICE2 <- colSums(numerador2)/colSums(denominador2)
-knitr::kable(ICE2)
+val2023 <- as.matrix(t(fit2023$coefficients))
+abtransp2023 <- as.data.frame(t(logspp20233))
+#procede a calcular el ICE
+#2023
+numerador2023 <- as.matrix(val2023[1,]*val2023[2,])*abtransp2023
+denominador2023 <- as.matrix(val2023[2,])*abtransp2023
+ICE2023 <- colSums(numerador2023)/colSums(denominador2023)
+
+## Convertir cada vector a data frame, conservando el nombre del sitio
+tabla_ice2021 <- data.frame(Sitio = names(ICE2021), ICE_2021 = round(ICE2021, 2))
+tabla_ice2023 <- data.frame(Sitio = names(ICE2023), ICE_2023 = round(ICE2023, 2))
+
+## Unir por sitio
+tabla_ice <- full_join(tabla_ice2021, tabla_ice2023, by = "Sitio")
+
+## Tabla final
+kable(tabla_ice,
+      col.names = c("Sitio", "ICE", "ICE"),
+      caption = "Índice de Calidad Ecológica (ICE) por sitio, 2021-2023") %>%
+  kable_styling(bootstrap_options = c("bordered", "condensed"), full_width = FALSE) %>%
+  add_header_above(c(" " = 1, "2021" = 1, "2023" = 1),
+                   color = "black", background = "grey") %>%
+  row_spec(0, bold = TRUE, color = "black", background = "grey")
+
+
+
+```
+
+para fundamentar la estructura de las agrupaciones espaciales en los dendogramas, se evaluó en primer lugar la relación entre las variables fisicoquimicas y el Índice de Calidad Ecológica (ICE) mediante una correlacioón de Spearman. Para el 2021 los Cloruros fueron la variable determinante con una relación inversa significativa sobre el ICE ( R = -0.743, p = 0.0056) y para el 2023 se obtuvieron dos variables Nitratos (R = 0.717, p = 0.0087) y Cloruros R = -0.626, p = 0.0294), se excluyo nitratos debido a que no mantiene una correlación inversa, cuya alta presencia en cuerpos de agua se asocia a contaminación por fertilizantes agricolas y residuos indistriales, por lo que cloruros al ser inversa indica que a menor concentración en cuerpos de agua mejor calidad se encuentra, mientras que a mayor cantidad evidencia toxicidad para peces y organismos acuaticos (Elphick et al., 2011; Aryal, S., et al., 2012). En 2021 (Fig. 3), la influencia de los Cloruros generó una configuración espacial heterogénea a lo largo de la cuenca. El Group 1 (Verde; n = 8) reunió discontinuamente estaciones del tramo medio e inferior (V1, V2, V5, V7 y V9 a V12) con una calidad ecológica moderada-alta (ICE 5.86 - 1.29). En contraste, el Group 2 (Amarillo; n = 1) segregó de forma independiente a la estación V6 (ICE = 3.78) por la influencia puntual de Fosfatos y la presencia de *Trachelyopterus insignis*, mientras que el Group 3 (Rojo; n = 3) agrupó a las estaciones más perturbadas V3, V4 y V8, registrando la menor calidad ecológica (ICE 3.87 - 0.67).
+
+```{r}
+#| echo: false
+#| output: false
+#| 
+#VARIABLES VS ICE
+## 2021
+for (v in c("Acidez","Cloruros","Alcalinidad","Sulfatos","Fosfatos","Amonio")) {
+  test <- cor.test(ICE2021, comFQICT2021[[v]], method = "spearman")
+  cat(v, "rho =", round(test$estimate, 3), " p =", round(test$p.value, 4), "\n")
+}
+## 2023
+for (v in c("Acidez","Cloruros","Alcalinidad","Sulfatos","Nitratos","NitrogenoT","Amonio")) {
+  test <- cor.test(ICE2023, comFQICT2023[[v]], method = "spearman")
+cat(v, "rho =", round(test$estimate, 3), " p =", round(test$p.value, 4), "\n")
+}
+
 ```
 
 ```{r}
-#PARTE 5: agrupamiento de los sitios
-variprinc1 <- comFQICT1[1,]
-dataICE1  <- cbind(variprinc1,ICE1) #union de la variable ambiental y los valores ICE en una tabla
 
-clusteraverage1 <- hclust(dist(dataICE1), method = "average")
-# --- Dendrograma M1 (2021) ---
-fviz_dend(clusteraverage1,
-          cex   = 0.5,
-          main  = "Clustering 2021",
-          horiz = TRUE) +
-  scale_y_continuous(
-    "Dlink",
-    sec.axis = sec_axis(~ . / max(clusteraverage1$height) * 100,
-                        name = "(Dlink/Dmax)*100")
-  ) +
-  geom_hline(
-    yintercept = clusteraverage1$height[length(clusteraverage1$height) - (3 - 1)],
-    linetype   = "dashed",
-    color      = "black"
-  )
+#PARTE 5: agrupamiento de los sitios
+variprinc2021 <- comFQICT2021[,2]
+dataICE2021  <- cbind(variprinc2021,ICE2021)
+clusteraverage2021 <- hclust(dist(dataICE2021), method = "average")
+dendro_grupos <- function(hc, k = 3,
+                          colores = c("#B7D9A6", "#EFE39A", "#F2A9A0"),
+                          titulo = "",
+                          y_label_frac = 0.33) {
+  
+  ## posición (x) de cada grupo en el eje de hojas, para centrar el texto
+  ord   <- hc$order
+  clust <- cutree(hc, k = k)[ord]                 # grupo de cada hoja, en orden del dendrograma
+  pos   <- data.frame(x = seq_along(ord), grupo = clust)
+  centros <- aggregate(x ~ grupo, data = pos, FUN = function(v) mean(range(v)))
+  
+  ## nombres de grupo en el MISMO orden en que aparecen de izq. a der.
+  centros <- centros[order(centros$x), ]
+  centros$nombre <- paste("Group", seq_len(nrow(centros)))
+  
+  y_texto <- max(hc$height) * y_label_frac
+  altura_max <- max(hc$height)
+  lower_rect <- -0.05 * altura_max
+  y_min_plot <- -0.20 * altura_max
+  fviz_dend(hc,
+            k = k,
+            k_colors   = colores,
+            rect       = TRUE,
+            rect_fill  = TRUE,
+            rect_border = colores,
+            lower_rect = lower_rect,
+            color_labels_by_k = FALSE,
+            label_cols = "black",
+            cex   = 0.8,
+            main  = titulo,
+            ylab  = "Distance",
+            xlab  = "") +
+    annotate("text",
+             x = centros$x, y = y_texto,
+             label = centros$nombre,
+             size = 4.2, fontface = "plain") +
+    theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
+          plot.title  = element_text(hjust = 0.5),
+          plot.margin = margin(t=5, r=15, b=25, l=5))
+}
+p_dend1 <- dendro_grupos(clusteraverage2021, k = 3, titulo = "Clustering 2021")
+print(p_dend1)
+
 ```
 
-**Figura 3**. Dendograma que relaciona la Acidez contra el ICE para el año 2021
+**Figura 3**. Dendograma que relaciona los Cloruros contra el ICE para el año 2021
+
+Para 2023 (Fig. 4), la persistencia de la presión por Cloruros reestructuró la composición de los conglomerados. El Group 1 (Verde; N = 6) concentró el tramo inferior y sitios condicionados por tensores iónicos (V8, V6 y V9 a V12), reflejando la convergencia ambiental de este sector. Por su parte, el Group 2 (Amarillo; N = 2) quedó reducido a las estaciones V2 y V5 como un bloque intermedio, mientras que el Group 3 (Rojo; N = 4) reunió a V1, V3, V4 y V7, evidenciando la reorganización biológica y comunitaria de la cuenca media-alta.
 
 ```{r}
 
 #clustering
-variprinc2<- comFQICT2[1,]
-dataICE2<- cbind(variprinc2,ICE2)
-clusteraverage2 <- hclust(dist(dataICE2), method = "average")
+variprinc2023<- comFQICT2023[,2]
+dataICE2023<- cbind(variprinc2023,ICE2023)
+clusteraverage2023 <- hclust(dist(dataICE2023), method = "average")
 
+dendro_grupos <- function(hc, k = 3,
+                          colores = c("#B7D9A6", "#EFE39A", "#F2A9A0"),
+                          titulo = "",
+                          y_label_frac = 0.33) {
+  
+  ## posición (x) de cada grupo en el eje de hojas, para centrar el texto
+  ord   <- hc$order
+  clust <- cutree(hc, k = k)[ord]                 # grupo de cada hoja, en orden del dendrograma
+  pos   <- data.frame(x = seq_along(ord), grupo = clust)
+  centros <- aggregate(x ~ grupo, data = pos, FUN = function(v) mean(range(v)))
+  
+  ## nombres de grupo en el MISMO orden en que aparecen de izq. a der.
+  centros <- centros[order(centros$x), ]
+  centros$nombre <- paste("Group", seq_len(nrow(centros)))
+  
+  y_texto <- max(hc$height) * y_label_frac
+  altura_max <- max(hc$height)
+  lower_rect <- -0.05 * altura_max
+  y_min_plot <- -0.20 * altura_max
+  fviz_dend(hc,
+            k = k,
+            k_colors   = colores,
+            rect       = TRUE,
+            rect_fill  = TRUE,
+            rect_border = colores,
+            lower_rect = lower_rect,
+            color_labels_by_k = FALSE,
+            label_cols = "black",
+            cex   = 0.8,
+            main  = titulo,
+            ylab  = "Distance",
+            xlab  = "") +
+    annotate("text",
+             x = centros$x, y = y_texto,
+             label = centros$nombre,
+             size = 4.2, fontface = "plain") +
+    theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1),
+          plot.title  = element_text(hjust = 0.5),
+          plot.margin = margin(t=5, r=15, b=25, l=5))
+}
+p_dend2 <- dendro_grupos(clusteraverage2023, k = 3, titulo = "Clustering 2023")
+print(p_dend2)
 
-
-# --- Dendrograma M2 (2023) ---
-fviz_dend(clusteraverage2,
-          cex   = 0.5,
-          main  = "Clustering 2023",
-          horiz = TRUE) +
-  scale_y_continuous(
-    "Dlink",
-    sec.axis = sec_axis(~ . / max(clusteraverage2$height) * 100,
-                        name = "(Dlink/Dmax)*100")
-  ) +
-  geom_hline(
-    yintercept = clusteraverage2$height[length(clusteraverage2$height) - (3 - 1)],
-    linetype   = "dashed",
-    color      = "black"
-  )
 
 ```
 
-**Figura 4**. Dendograma que relaciona la Acidez contra el ICE para el año 2023
+**Figura 4**. Dendograma que relaciona los Cloruros contra el ICE para el año 2023
 
-```{r}
-cluster1 <- cutree(clusteraverage1,k=3)
-datarangos1 <- as.data.frame(cbind(cluster1,ICE1))
-datarangos1 %>%group_by(cluster1)%>%summarise(media = mean(ICE1),DE =sd(ICE1), min = min(ICE1), MAX= max(ICE1), n = n())
+Durante el año 2021 (Tabla 4-5) la calidad ecológica mostró una distribución heterogénea condicionada por un severo gradiente de salinidad iónica. La categoría Buena (n = 8) reunió la mayor parte de las estaciones del tramo medio e inferior, alcanzando un ICE promedio de 5.86 - 1.29 (Rango: 3.86 - 6.85) en sitios donde los Cloruros se mantuvieron bajos (43.75 - 26.15 mg/L). En contraste, la categoría Regular (n = 3; V3, V4 y V8) presentó una calidad reducida con un ICE medio de 3.87 - 0.67 (3.10 - 4.36) coincidiendo con un incremento drástico en la carga de Cloruros (160.0 - 17.32 mg/L). Por su parte, la categoría Crítica (n =1) representada únicamente por la estación V6 (ICE = 3.78) registró el pico máximo absoluto de Cloruros en el estudio (250.0 mg/L), confirmando que la salinización actuó como el principal limitante biológico en este periodo.
 
-```
-
-**Tabla 8.** Estimaciones de la media, desviacion estandar, minimo y maximo del valor del ICE en cada sitio para el año 2021
+**Tabla 4.** Estimaciones de la media, desviacion estandar, minimo y maximo del valor del ICE en cada sitio para el año 2021-2023
 
 ```{r}
 #PARTE 6
-#  estimaciones de media, desviación estándar, mínimo y máximo del valor ICE en cada uno de los grupos que se consideren conformados
-cluster2 <- cutree(clusteraverage2,k=3)
-datarangos2 <- as.data.frame(cbind(cluster2,ICE2))
+#2021
+cluster2021 <- cutree(clusteraverage2021, k = 3)
+datarangos2021 <- as.data.frame(cbind(cluster2021, ICE2021))
 
-datarangos2 %>%group_by(cluster2)%>%summarise(media = mean(ICE2),DE =sd(ICE2), min = min(ICE2), MAX= max(ICE2), n = n())
+resumen2021 <- datarangos2021 %>%
+  group_by(cluster2021) %>%
+  summarise(media = mean(ICE2021), DE = sd(ICE2021),
+            min = min(ICE2021), MAX = max(ICE2021), n = n()) %>%
+  rename(Grupo = cluster2021) %>%
+  mutate(Calidad = case_when(
+    media == max(media) ~ "Buena",
+    media == min(media) ~ "Critica",
+    TRUE ~ "Regular"
+  )) %>%
+  select(-Grupo)
 
+#2023
+cluster2023 <- cutree(clusteraverage2023, k = 3)
+datarangos2023 <- as.data.frame(cbind(cluster2023, ICE2023))
+
+resumen2023 <- datarangos2023 %>%
+  group_by(cluster2023) %>%
+  summarise(media = mean(ICE2023), DE = sd(ICE2023),
+            min = min(ICE2023), MAX = max(ICE2023), n = n()) %>%
+  rename(Grupo = cluster2023) %>%
+  mutate(Calidad = case_when(
+    media == max(media) ~ "Buena",
+    media == min(media) ~ "Critica",
+    TRUE ~ "Regular"
+  )) %>%
+  select(-Grupo)
+
+#unir años
+tabla_resumen <- full_join(resumen2021, resumen2023, by = "Calidad",
+                            suffix = c("_2021", "_2023")) %>%
+  select(Calidad, everything()) %>%
+  arrange(factor(Calidad, levels = c("Buena", "Regular", "Critica")))
+
+## ------------------------------------------------------------
+kable(tabla_resumen, digits = 2,
+      col.names = c("Calidad", "Media", "DE", "Min", "Max", "n",
+                                "Media", "DE", "Min", "Max", "n"),
+      caption = "Estadísticas de ICE por categoría de calidad ecológica, 2021 vs 2023") %>%
+  kable_styling(bootstrap_options = c("bordered", "condensed"), full_width = FALSE) %>%
+  add_header_above(c(" " = 1, "2021" = 5, "2023" = 5),
+                    color = "black", background = "grey") %>%
+  row_spec(0, bold = TRUE, color = "black", background = "grey")
 
 ```
 
-**Tabla 9.** Estimaciones de la media, desviacion estandar, minimo y maximo del valor del ICE en cada sitio para el año 2023
+Para el periodo 2023, la cuenca experimentó una reducción generalizada en los niveles de Cloruros, pero la variable mantuvo un control discreto y escalonado sobre las categorías de calidad. La categoría Buena (n = 2) quedó restringida a las estaciones V2 y V5, incrementando su calidad promedio a 6.62 - 0.61 (máximo de 7.05) bajo concentraciones fijas de 30.0 mg/L de Cloruros. La categoría Regular (n = 6; V1, V3, V4 y V7) alcanzó un ICE medio de 5.99 - 0.77 ( 4.96 - 6.82) en un umbral intermedio de 40.0 mg/L. Finalmente, la categoría Crítica (n = 6) se expandió hacia el sector inferior y sitios condicionados por tensores iónicos (V8, V6 y V9 a V12), con una media de ICE de 4.89 - 1.11 (mínimo de 2.80 en V8) y un techo constante de 50.00 mg/L de Cloruros.
 
-## Referencias
+**Tabla 5.** Estimaciones de la media, desviacion estandar, minimo y maximo del valor de los Cloruros en cada sitio para el año 2021-2023
 
-1.  Bazin, J., van der heijden, A., de la Loma Gonzáles, B., Waterloo, M., & van Meijeren, S. (2022). Evaluación del estado actual de las cuencas del Río Frío y del Río Sevilla (N. Herrera Jiménez & T. de Klein, Trads; Reporte No. 211296). Netherlands Enterprise Agency (RVO). https://resiliencebv.com/wp-conten/uploads/2024/08/2.-Magdalena-CurrentBasinState-Report-final-SP.pdf
+```{r}
+dataCloruros2021 <- data.frame(Cloruros = comFQICT2021$Cloruros,
+                               Grupo = cluster2021) %>%
+  left_join(
+    as.data.frame(cbind(cluster2021, ICE2021)) %>%
+      group_by(cluster2021) %>%
+      summarise(media_ICE = mean(ICE2021)) %>%
+      mutate(Calidad = case_when(
+        media_ICE == max(media_ICE) ~ "Buena",
+        media_ICE == min(media_ICE) ~ "Critica",
+        TRUE ~ "Regular"
+      )) %>%
+      rename(Grupo = cluster2021) %>%
+      select(Grupo, Calidad),
+    by = "Grupo"
+  )
 
-2.  Blanco Cervantes, C. M., & Blanco-Cervantes, G. (2023). Composición y estructura de la fauna íctica del tramo bajo del río Gaira, Sierra Nevada de Santa Marta (SNSM), Caribe colombiano. Actualidades Biológicas, 45(119), 1–16. <https://doi.org/10.17533/udea.acbi/v45n119a01> 
+resumen_cloruros2021 <- dataCloruros2021 %>%
+  group_by(Calidad) %>%
+  summarise(media = mean(Cloruros), DE = sd(Cloruros),
+            min = min(Cloruros), MAX = max(Cloruros), n = n())
 
-3.  Blanco Cervantes, C., & Blanco-Cervantes, G. (2022). Estructura y composición de la ictiofauna presente en el tramo bajo del río Córdoba, Sierra Nevada de Santa Marta (SNSM), Caribe Colombiano. Revista de La Academia Colombiana de Ciencias Exactas, Fisicas y Naturales, 46(178), 137–153. <https://doi.org/10.18257/raccefy> 
+## ------------------------------------------------------------
+## 6. Unir Cloruros con el grupo/calidad de cada sitio — 2023
+## ------------------------------------------------------------
+dataCloruros2023 <- data.frame(Cloruros = comFQICT2023$Cloruros,
+                               Grupo = cluster2023) %>%
+  left_join(
+    as.data.frame(cbind(cluster2023, ICE2023)) %>%
+      group_by(cluster2023) %>%
+      summarise(media_ICE = mean(ICE2023)) %>%
+      mutate(Calidad = case_when(
+        media_ICE == max(media_ICE) ~ "Buena",
+        media_ICE == min(media_ICE) ~ "Critica",
+        TRUE ~ "Regular"
+      )) %>%
+      rename(Grupo = cluster2023) %>%
+      select(Grupo, Calidad),
+    by = "Grupo"
+  )
 
-4.  Chalar, G., Arocena, R., Pacheco, J. P., & Fabián, D. (2011). Trophic assessment of streams in Uruguay: A Trophic State Index for Benthic Invertebrates (TSI-BI). *Ecological Indicators*, *11*(2), 362–369. https://doi.org/10.1016/j.ecolind.2010.06.004
+resumen_cloruros2023 <- dataCloruros2023 %>%
+  group_by(Calidad) %>%
+  summarise(media = mean(Cloruros), DE = sd(Cloruros),
+            min = min(Cloruros), MAX = max(Cloruros), n = n())
 
-5.  Esselman, P. C., Freeman, M. C., & Pringle, C. M. (2006). Fish-assemblage variation between geologically defined regions and across a longitudinal gradient in the Monkey River Basin, Belize. Journal of the North American Benthological Society, 25(1), 142–156. https://doi.org/10.1899/08873593(2006)25
+## ------------------------------------------------------------
+## 7. Unir ambos años y armar tabla final
+## ------------------------------------------------------------
+tabla_cloruros <- full_join(resumen_cloruros2021, resumen_cloruros2023,
+                            by = "Calidad", suffix = c("_2021", "_2023")) %>%
+  arrange(factor(Calidad, levels = c("Buena", "Regular", "Critica")))
 
-6.  Forero, L. C., Longo, M., John Jairo, R., & Guillermo, C. (2014). Índice de calidad ecológica con base en macroinvertebrados acuáticos para la cuenca del río Negro (ICERN-MAE), Colombia. *Revista de biologia tropical*, *62 Suppl 2*, 233–247. https://doi.org/10.15517/rbt.v62i0.15790
+kable(tabla_cloruros, digits = 2,
+      col.names = c("Calidad", "Media", "DE", "Min", "Max", "n",
+                    "Media", "DE", "Min", "Max", "n"),
+      caption = "Estadísticas de Cloruros por categoría de calidad ecológica, 2021 vs 2023") %>%
+  kable_styling(bootstrap_options = c("bordered", "condensed"), full_width = FALSE) %>%
+  add_header_above(c(" " = 1, "2021" = 5, "2023" = 5),
+                   color = "black", background = "grey") %>%
+  row_spec(0, bold = TRUE, color = "black", background = "grey")
 
-7.  Fundación Pro-Sierra Nevada de Santa Marta, Prosierra. Recuperado de [Prosierra \| Fundación Pro-Sierra Nevada de Santa Marta](https://www.prosierra.org/)
+```
 
-8.  García-Alzate, C. A. (2007). Análisis fisicoquímico y biológico comparado en dos Quebradas de alta montaña neotropical.
+##CONCLUSION La aplicación del Índice de Calidad Ecológica (ICE) basado en el ensamblaje de peces permitió evidenciar que la calidad ecológica del tramo bajo del río Sevilla, Reserva Ecoturística La Danta, no es un estado fijo sino un proceso dinámico, cuya estructura espacial se reconfiguró de forma sustancial entre 2021 y 2023. Mientras que en 2021 la mejor condición ecológica se concentró en el tramo correspondiente a las estaciones V7 y V9-V12, en 2023 este patrón se invirtió, desplazando la mejor calidad hacia el tramo V1-V6. Esta reestructuración estuvo estadísticamente asociada a un cambio en la variable ambiental que mejor explicó la variación biológica entre periodos —de la Alcalinidad en 2021 al régimen de Cloruros y Nitratos en 2023—, lo que sugiere que las presiones ambientales dominantes sobre el sistema no son constantes en el tiempo, sino que responden a la variabilidad de los aportes de origen agrícola (cultivos de banano y café) y, posiblemente, al régimen hidroclimático de cada periodo de muestreo. La estación V8 se destacó como el único punto de condición crítica y persistente en ambos años (ICE = 3.10 en 2021 y 2.80 en 2023), asociada exclusivamente a las especies de menor óptimo ecológico del estudio (Trichomycterus nigromaculatus y Leptoancistrus sp.). Este hallazgo señala a dicho sitio como prioritario para futuras acciones de monitoreo y manejo, dado que su estabilidad en el tiempo sugiere una fuente de perturbación puntual y sostenida, más que un evento transitorio. A nivel de comunidad íctica, la pérdida de tres taxones entre 2021 y 2023 (Cordylancistrus setosus, Rhamdia guatemalensis y Trachelyopterus insignis), junto con el incremento generalizado en los valores óptimos de especies asociadas al enriquecimiento de nutrientes (Sturisomatichthys leightoni, S. aureus, Roeboides dayi), evidencian un proceso de reemplazo de especies sensibles por taxones más tolerantes, consistente con una intensificación de la presión antrópica sobre el sistema durante el periodo evaluado. Estos resultados confirman la utilidad del ICE basado en peces como herramienta de bioindicación sensible a cambios interanuales en sistemas lóticos tropicales, y resaltan la necesidad de monitoreos continuos —y no solo puntuales— para diferenciar tendencias reales de fluctuaciones naturales del sistema. Se recomienda ampliar el periodo de muestreo a más de dos años, incorporar variables de caudal y régimen hidroclimático (ENSO), y verificar la fuente específica de perturbación en la estación V8, con el fin de fortalecer las bases para la gestión y conservación de la cuenca baja del río Sevilla.
 
-9.  Guzman-Soto, C. J. y Tamaris-Turizo, C. E. (2026). Guía para el cálculo del índice de calidad ecológica (ICE) en el software R. *Intropica*, 21(1).
+## REFERENCIAS
 
-10. Haase, R., y Nolte, U. (2008). The invertebrate species index (ISI) for streams in southeast Queensland, Australia. Ecological Indicators, 8(5), 599–613
+1.  Aryal, S., et al. (2012). Water quality under intensive banana production and extensive pastureland in tropical Mexico. Journal of Plant Nutrition and Soil Science, 175(3). https://doi.org/10.1002/jpln.201100117
 
-11. Hernández, A., Ríos-Pulgarín, M., Acosta, C., Palacio-Baena, J. y Álvarez-Moreno, L. (2020). Índice de calidad ecológica y gestión hídrica en tres ecosistemas de Colombia. Revista de Biología Tropical, 68(4), 1337–1351. <https://doi.org/10.15517/rbt.v68i4.43552>
+2.  Bazin, J., van der heijden, A., de la Loma Gonzáles, B., Waterloo, M., & van Meijeren, S. (2022). Evaluación del estado actual de las cuencas del Río Frío y del Río Sevilla (N. Herrera Jiménez & T. de Klein, Trads; Reporte No. 211296). Netherlands Enterprise Agency (RVO). https://resiliencebv.com/wp-conten/uploads/2024/08/2.-Magdalena-CurrentBasinState-Report-final-SP.pdf
 
-12. Juggins, S, (2022) rioja: Analysis of Quaternary Science Data, R package version (1,0-5). <https://cran,r-project,org/package=rioja>
+3.  Blanco Cervantes, C. M., & Blanco-Cervantes, G. (2023). Composición y estructura de la fauna íctica del tramo bajo del río Gaira, Sierra Nevada de Santa Marta (SNSM), Caribe colombiano. Actualidades Biológicas, 45(119), 1–16. <https://doi.org/10.17533/udea.acbi/v45n119a01> 
 
-13. Kassambara Ay Mundt F (2020), factoextra: Extract and Visualize the Results of Multivariate Data Analyses, R package version 1,0,7, <https://cran,r-project,org/package=factoextra>
+4.  Blanco Cervantes, C., & Blanco-Cervantes, G. (2022). Estructura y composición de la ictiofauna presente en el tramo bajo del río Córdoba, Sierra Nevada de Santa Marta (SNSM), Caribe Colombiano. Revista de La Academia Colombiana de Ciencias Exactas, Fisicas y Naturales, 46(178), 137–153. <https://doi.org/10.18257/raccefy> 
 
-14. Oksanen J, Simpson G, Blanchet F, Kindt R, Legendre P, Minchin P, O’Hara R, Solymos P, Stevens M, Szoecs E, Wagner H, BarbourM, Bedward M, Bolker B, Borcard D, Carvalho G, Chirico M, De Caceres M, Durand S, Evangelista H, FitzJohn R, Friendly M, Furneaux B, Hannigan G, Hill M, Lahti L, McGlinn D, Ouellette M, Ribeiro Cunha E, Smith T, Stier A, Ter Braak C. y Weedon J (2022), vegan: Community Ecology Package, R package version 2,6-4. <https://cran,r-project,org/package=vegan>
+5.  Chalar, G., Arocena, R., Pacheco, J. P., & Fabián, D. (2011). Trophic assessment of streams in Uruguay: A Trophic State Index for Benthic Invertebrates (TSI-BI). *Ecological Indicators*, *11*(2), 362–369. https://doi.org/10.1016/j.ecolind.2010.06.004
 
-15. Parada, G., Zarate, E., Arevalo, D., & Kuiper, D. (2015). Evaluación de Riesgos y Oportunidades de Agua para las cuencas de los ríos Frío y Sevilla en "La Zona Bananera" Colombia.
+6.  Elphick, J. R. F., Bergh, K. D., & Bailey, H. C. (2011). Chronic toxicity of chloride to freshwater species: effects of hardness and implications for water quality guidelines. Environmental Toxicology and Chemistry, 30(1), 239–246. https://doi.org/10.1002/etc.365
 
-16. Quiñones, E. S. (2022). *Influencia de la calidad ambiental en la dinámica del ensamblaje de peces de interés comercial en la Bahía de Tumaco, Pacífico colombiano*. Edu.Co. Retrieved June 25, 2026, from https://bffrepositorio.unal.edu.co/server/api/core/bitstreams/d321333c-ce3d-4443-83bb-13afb02a8195/content
+7.  Esselman, P. C., Freeman, M. C., & Pringle, C. M. (2006). Fish-assemblage variation between geologically defined regions and across a longitudinal gradient in the Monkey River Basin, Belize. Journal of the North American Benthological Society, 25(1), 142–156. https://doi.org/10.1899/08873593(2006)25
 
-17. R Core Team (2026). \_R: A Language and Environment for Statistical Computing\_. R Foundation for Statistical Computing, Vienna, Austria. \<https://www.R-project.org/\>.
+8.  Forero, L. C., Longo, M., John Jairo, R., & Guillermo, C. (2014). Índice de calidad ecológica con base en macroinvertebrados acuáticos para la cuenca del río Negro (ICERN-MAE), Colombia. *Revista de biologia tropical*, *62 Suppl 2*, 233–247. https://doi.org/10.15517/rbt.v62i0.15790
 
-18. Wickham, H**.**, Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund, G., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T. L., Miller, E., Bache, S. M., Müller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., Takahashi, K., Vaughan, D., Wilke, C., Woo, K. y Yutani, H. (2019). Welcome to the tidyverse. *Journal of Open Source Software*, 4(43), 1686. <https://doi.org/10.21105/joss.01686>
+9.  Fundación Pro-Sierra Nevada de Santa Marta, Prosierra. Recuperado de [Prosierra \| Fundación Pro-Sierra Nevada de Santa Marta](https://www.prosierra.org/)
+
+10. García-Alzate, C. A. (2007). Análisis fisicoquímico y biológico comparado en dos Quebradas de alta montaña neotropical. Gutiérrez Guzmán, N., Valencia Granada, E., & Aragon Calderon, R. A. (2014a). EFICIENCIA DE REMOCIÓN EN SISTEMAS DE TRATAMIENTO DE AGUAS RESIDUALES DEL BENEFICIO DE CAFÉ (Coffea arabica). Colombia Forestal, 17(2), 151. https://doi.org/10.14483/udistrital.jour.colomb.for.2014.2.a02
+
+11. Guzman-Soto, C. J. y Tamaris-Turizo, C. E. (2026). Guía para el cálculo del índice de calidad ecológica (ICE) en el software R. *Intropica*, 21(1).
+
+12. Haase, R., y Nolte, U. (2008). The invertebrate species index (ISI) for streams in southeast Queensland, Australia. Ecological Indicators, 8(5), 599–613
+
+13. Hernández, A., Ríos-Pulgarín, M., Acosta, C., Palacio-Baena, J. y Álvarez-Moreno, L. (2020). Índice de calidad ecológica y gestión hídrica en tres ecosistemas de Colombia. Revista de Biología Tropical, 68(4), 1337–1351. <https://doi.org/10.15517/rbt.v68i4.43552>
+
+14. Ibarra-Trujillo, E. J., & García-Alzate, C. A. (2023). Ecología trófica y reproductiva del bagresito endémico Trichomycterus nigromaculatus (Siluriformes: Trichomycteridae) en el río Gaira, Colombia. Intropica, 18(1), 86–99. https://doi.org/10.21676/23897864.4670
+
+15. Juggins, S, (2022) rioja: Analysis of Quaternary Science Data, R package version (1,0-5). <https://cran,r-project,org/package=rioja>
+
+16. Kassambara Ay Mundt F (2020), factoextra: Extract and Visualize the Results of Multivariate Data Analyses, R package version 1,0,7, <https://cran,r-project,org/package=factoextra>
+
+17. Leps, J., & Smilauer, P. (2010). Multivariate Analysis of Ecological Data using CANOCO. https://doi.org/10.1017/cbo9780511615146
+
+18. Oksanen J, Simpson G, Blanchet F, Kindt R, Legendre P, Minchin P, O’Hara R, Solymos P, Stevens M, Szoecs E, Wagner H, BarbourM, Bedward M, Bolker B, Borcard D, Carvalho G, Chirico M, De Caceres M, Durand S, Evangelista H, FitzJohn R, Friendly M, Furneaux B, Hannigan G, Hill M, Lahti L, McGlinn D, Ouellette M, Ribeiro Cunha E, Smith T, Stier A, Ter Braak C. y Weedon J (2022), vegan: Community Ecology Package, R package version 2,6-4. <https://cran,r-project,org/package=vegan>
+
+19. Parada, G., Zarate, E., Arevalo, D., & Kuiper, D. (2015). Evaluación de Riesgos y Oportunidades de Agua para las cuencas de los ríos Frío y Sevilla en "La Zona Bananera" Colombia.
+
+20. Quiñones, E. S. (2022). *Influencia de la calidad ambiental en la dinámica del ensamblaje de peces de interés comercial en la Bahía de Tumaco, Pacífico colombiano*. Edu.Co. Retrieved June 25, 2026, from https://bffrepositorio.unal.edu.co/server/api/core/bitstreams/d321333c-ce3d-4443-83bb-13afb02a8195/content
+
+21. R Core Team (2026). \_R: A Language and Environment for Statistical Computing\_. R Foundation for Statistical Computing, Vienna, Austria. \<https://www.R-project.org/\>.
+
+22. Ramírez, A., et al. (2022). Effects of human disturbance on habitat and fish diversity in Neotropical streams. PLOS ONE, 17(9). https://doi.org/10.1371/journal.pone.0274191
+
+23. Wickham, H**.**, Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund, G., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T. L., Miller, E., Bache, S. M., Müller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., Takahashi, K., Vaughan, D., Wilke, C., Woo, K. y Yutani, H. (2019). Welcome to the tidyverse. *Journal of Open Source Software*, 4(43), 1686. <https://doi.org/10.21105/joss.01686>
+
+24. 

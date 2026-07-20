@@ -36,8 +36,13 @@ ul.task-list li input[type="checkbox"] {
 <script src="PROYECTOR_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="PROYECTOR_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="PROYECTOR_files/libs/bootstrap/bootstrap-9e3ffae467580fdb927a41352e75a2e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="PROYECTOR_files/libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="PROYECTOR_files/libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 
 
+
+<link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="fullcontent quarto-light">
@@ -94,292 +99,92 @@ La determinacion de las variables fisicoquimicas se realizaron <em>in situ</em> 
 </section>
 <section id="analisis-de-datos" class="level3">
 <h3 class="anchored" data-anchor-id="analisis-de-datos">Analisis de datos</h3>
-<p>para el calculo del índice de Calidad Ecológica (ICE) se siguió la metodología propuesta por Chalar et al.&nbsp;(2011), Forero et al.&nbsp;(2014) y Hernández et al.&nbsp;(2020), ejecutando todos los procedimiento en el software R, versión xxx, siquiendo la guía de Guzman-Soto y Tamaris-Turizo (2026), mediante los paquetes <em>usdm, vegan</em> (Oksanen et al., 2022), <em>scales, rioja</em> (Juggins, 2022), <em>factoextra</em> (Kassambara &amp; Mundt, 2020) y <em>tydiverse (</em>Wickham et al., 2019).</p>
-<p>se aplico un analisis de Factor de inflación de varianza (VIF) con la funcion <em>Vifstep</em> del paquete <em>usdm</em> (umbral VIF&lt;5) para eliminar variables fisicoquimcias redundantes para cada año. las matrices de abundancia biologica fueron transformadas a log(x+1) y se realizó un Análisis de Correspondencia sin tendencia (DCA) con la función decorana del paquete <em>vegan</em> para determinar el modelo de ordenación adecuado. La lontidus de gradiente fue &gt;2 por lo que se realizo un ACC para ambos casos. Las variables fisicoquimicas fueron previamente estandarizadas al rango 0-1 con la funcion decostand, y los puntajes de los sitios en el primer eje del ACC fueron reescalados entre 1 y 10 con la funcion <em>rescale</em> del paquete <em>scales</em>, donde 1 corresponde a la menor calidad ecologica y 10 a la mejor.</p>
+<p>Para el calculo del índice de Calidad Ecológica (ICE) se siguió la metodología propuesta por Chalar et al.&nbsp;(2011), Forero et al.&nbsp;(2014) y Hernández et al.&nbsp;(2020), ejecutando todos los procedimiento en el software R, versión 4.x (R Core Team, 2026) siquiendo la guía de Guzman-Soto y Tamaris-Turizo (2026). Para la lectura y manejo de datos se emplearon los paquetes <em>readxl</em> y <em>Tidyverse</em> (Wickham et al., 2019); para la selección de variables ambientales <em>usdm</em> y <em>scales</em> (Wickham &amp; Seidel, 2022); ordenación y calibración biologica, <em>vegan</em> (Oksanen et al., 2022) y <em>rioja</em> (Juggins, 2022)y para la visualizacion de resultados, <em>factoextra</em> (Kassambara &amp; Mundt, 2020), <em>ggplot2</em>, <em>ggrepel</em> y <em>corrplot</em></p>
+<p>Se aplico un analisis de Factor de inflación de varianza (VIF) con la funcion <em>Vifstep</em> del paquete <em>usdm</em> (umbral VIF&lt;5) para eliminar variables fisicoquimcias redundantes para cada año. se le aplico un test de normalidad para determinar que coeficiente de correlacion aplicar con el paquete <em>corrplot</em>. las matrices de abundancia biologica fueron transformadas a log(x+1) y se realizó un Análisis de Correspondencia sin tendencia (DCA) con la función decorana del paquete <em>vegan</em> para determinar el modelo de ordenación adecuado. Las variables fisicoquimicas fueron previamente estandarizadas al rango 0-1 con la funcion decostand, y los puntajes de los sitios en el primer eje del modelo lineal o unimodal fueron reescalados entre 1 y 10 con la funcion <em>rescale</em> del paquete <em>scales</em>, donde 1 corresponde a la menor calidad ecologica y 10 a la mejor.</p>
 <p>Se estimaron los valores optimos y de tolerancia de cada taxon mediante un modelo de promedios ponderados (WA) con la funcion <em>WA</em> del paquete <em>rioja</em>, y los valores del ICE por estacion se calcularon siguendo la ecuación (1) de Haase y Nolte (2008):</p>
 <p><img src="images/clipboard-319878799.png" class="img-fluid" alt="(1)" width="175"></p>
 <p>Donde <em>OPi</em> es el valor óptimo, <em>TOi</em> la tolerancia y <em>ABi</em> la abundancia transformada de cada taxon por estación.</p>
 <p>los valores del ICE fueron agrupados mediante un analisis de clúster jerárquico con el metodo de enlace promedio y distacia euclidiana (hclust), visualizado con el paquete <em>factoextra</em>, definiendo tres categorias de caliad ecologica: mala, regular y buena. los rangos de cada categoria se estableceiron a partir de valores minimos y maximos del ICE dentro de cada grupo (Forero et al., 2014).</p>
 </section>
 </section>
-<section id="resultados" class="level2">
-<h2 class="anchored" data-anchor-id="resultados">RESULTADOS</h2>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 12 × 21
-      ID `TAmbiente ºC` `TMinima ºC` `TMaxima ºC` `HR %` `IL KLux` `TAgua ºC`
-   &lt;dbl&gt; &lt;chr&gt;          &lt;chr&gt;        &lt;chr&gt;        &lt;chr&gt;  &lt;chr&gt;     &lt;chr&gt;     
- 1     1 29,2           24,9         26,0         77,0   11,36     23,3      
- 2     2 40,0           35,0         41,0         88,3   6,72      29,0      
- 3     3 29,9           29           30           87,0   19,50     23,9      
- 4     4 41,1           29,0         41,0         50,4   4,04      31,8      
- 5     5 28,8           28,8         28,9         82     13,88     25,7      
- 6     6 33,1           28,8         33,5         62,4   5,15      31,1      
- 7     7 25,9           25,7         25,9         76,5   0,60      21,7      
- 8     8 24,6           24,4         24,6         85,9   2,53      22,6      
- 9     9 25,6           24,1         25,6         69,8   4,61      21,6      
-10    10 25,2           19,4         25,2         75,3   5,74      16,5      
-11    11 20,1           16,9         20,1         86,4   1,27      17,1      
-12    12 24             19,4         24           74,5   2,25      17,7      
-# ℹ 14 more variables: OD &lt;chr&gt;, `SatOxigeno %` &lt;chr&gt;, pH &lt;chr&gt;, Cond &lt;chr&gt;,
-#   Dureza &lt;chr&gt;, Acidez &lt;chr&gt;, Cloruros &lt;dbl&gt;, Alcalinidad &lt;dbl&gt;,
-#   Sulfatos &lt;dbl&gt;, Nitratos &lt;chr&gt;, Fosfatos &lt;chr&gt;, CO2 &lt;dbl&gt;,
-#   NitrogenoT &lt;chr&gt;, Amonio &lt;chr&gt;</code></pre>
-</div>
-</div>
-<p><strong>Tabla 1.</strong> variables fisicoquimicas con menor multicolinealidad (VIF&lt;5) para el año 2021</p>
+<section id="resultado-y-discusión" class="level2">
+<h2 class="anchored" data-anchor-id="resultado-y-discusión">RESULTADO Y DISCUSIÓN</h2>
+<p>La composición de la comunidad de peces fue de 11 especies con 1180 individuos distribuidos en 2 ordenes y 5 familias. Para el analísis del 2023 solo se utilizarón solamente 8 especies por falta de datos; <em>Microgenys minuta, Rineloricaria magdalenae, Roeboides dayi, Sturisomatichthys aureus, Sturisomatichthys leightoni, Trichomycterus nigromaculatus, Leptoancistrus sp</em> y <em>Trichomycterus sp,</em> para el analisis de 2021 se utilizaron todas las especies siendo <em>Cordylancistrus setosus, Rhamdia guatemalensis y Trachelyopterus insignis</em> las que no incluye el modelo de 2023.</p>
+<p>De las 20 variables ambientales tomadas para el estudio, 6 fueron incluidas en el modelo de 2021, y 7 para el modelo de 2023. La correlacion de Spearman mostros que hay una correlacion fuerte (R &gt; 0.70) dentro de cada bloque temático (temperatura, mineralización, oxigeno y nutrientes). De cada bloque se conservo unicamente la variable con mayor relevancia biólogica o ambiental para el sistema de estudio, excluyendo aquellas cuyo comportamiento era explicado por otras; el bloque de temperatura demostro altas correlaciones entre si (R = 0.89 - 0.99 en 2021; R = 0.82 - 0.93 en 2023), para el bloque de oxigeno, el oxígeno disuelto y el porcentaje de saturación de oxígeno mostraron una correlación fuerte (R = 0.88 en 2021; R = 0.77 en 2023), por lo que estas no seincluyeron en el modelo. El bloque de mineralización, la condcutividad presentó una correlación alta con la alcalinidad (R= 0.92 en 2021; R = 0.73 en 2023), la dureza (R = 0.76 en 2021; R = 0.93 en 2023) y el CO2 (R = 0.72 en 2021; R = 0.73 en 2023), dado que estas tres explican un comportamiento redundante se asociaron a la alcalinidad como representante de este bloque. Para el bloqeu de nutrientes, el nitrogeno total mostro una correlacion fuerte con el amonio (R = 0.74 en 2021) y con el CO2 (R = 0.70 en 2021; R = 0.75 en 2023), se priorizo el amonio. Para el 2023 el nitrogeno total y los nitratos no mostraron correlacion fuerte por lo que se mantuvieron como variables independientes.</p>
+<p>Las variables acidez, cloruros y sulfatos no mostraron correlaciones fuertes (R &lt; 0.70) con ninguna otra variable en ambos años, por lo que se conservaron sin necesidad de exclusión por colinealidad. sobre el conjunto reducido de este filtro se le aplico un analisis de Factor de Inflación de Varianza (VIF&lt;5), confirmando la ausencia de colinealidad remanente entre las variables finales apliacadas al modelo en cada año (Tabla 1).</p>
+<p>La prueba de normaliad de Shapiro-Wilk aplicada a las variables fisicoquimicas seleccionada mediante el analisis VIF (umbral &lt;5) evidencio desviaciones significativas de la normalidad (p&lt;0.05) en la mayoria de las variables para ambos años (Tabla 1), por lo cual se utilizo el coeficiente de correlacion de Spearman para relacionarlas con el Índice de Calidad Ecológica (ICE). para el año 2021, la alcalinidad presentó la correlación más fuerte y significativa con el ICE (rho = -0.886, p = 0.0001), mientras que para el 2023 fue el nitrato la variable con mayor asociación (rho = -0.776, p = 0.003). Con base en estos resultados, la alcalinidad y los nitratos se escogieron como variables de referencia para contruir las categorias de calidad ecólogica de 2021 y 2023, respectivamente.</p>
+<p><strong>Tabla 1.</strong> variables fisicoquimicas con menor multicolinealidad (VIF&lt;5) para ambos años. 2021 cuenta con 6 variables mientras que 2023 cuenta con 7 variables fisicoquimicas</p>
 <div class="cell">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="table table-striped table-bordered caption-top table-sm small">
+<caption>Comparación de VIF por año</caption>
 <thead>
 <tr class="header">
-<th style="text-align: right;">Acidez</th>
-<th style="text-align: right;">Cloruros</th>
-<th style="text-align: right;">Alcalinidad</th>
-<th style="text-align: right;">Sulfatos</th>
-<th style="text-align: right;">Fosfatos</th>
-<th style="text-align: right;">Amonio</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: black !important; background-color: grey !important;">Variable</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">2021</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">2023</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">90</td>
-<td style="text-align: right;">66</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">0.37</td>
-<td style="text-align: right;">0.26</td>
+<td style="text-align: left;">Acidez</td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">1.81</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">200</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">69</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">0.40</td>
-<td style="text-align: right;">0.36</td>
+<td style="text-align: left;">Cloruros</td>
+<td style="text-align: right;">1.73</td>
+<td style="text-align: right;">1.91</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">45</td>
-<td style="text-align: right;">150</td>
-<td style="text-align: right;">54</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: right;">0.60</td>
-<td style="text-align: right;">0.07</td>
+<td style="text-align: left;">Alcalinidad</td>
+<td style="text-align: right;">1.74</td>
+<td style="text-align: right;">1.58</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">55</td>
-<td style="text-align: right;">180</td>
-<td style="text-align: right;">75</td>
-<td style="text-align: right;">200</td>
-<td style="text-align: right;">0.36</td>
-<td style="text-align: right;">0.02</td>
+<td style="text-align: left;">Sulfatos</td>
+<td style="text-align: right;">1.92</td>
+<td style="text-align: right;">1.92</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">70</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: right;">120</td>
-<td style="text-align: right;">0.14</td>
-<td style="text-align: right;">0.20</td>
+<td style="text-align: left;">Fosfatos</td>
+<td style="text-align: right;">2.54</td>
+<td style="text-align: right;">NA</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">130</td>
-<td style="text-align: right;">250</td>
-<td style="text-align: right;">147</td>
-<td style="text-align: right;">180</td>
-<td style="text-align: right;">1.67</td>
-<td style="text-align: right;">0.48</td>
+<td style="text-align: left;">Amonio</td>
+<td style="text-align: right;">1.29</td>
+<td style="text-align: right;">1.82</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">35</td>
-<td style="text-align: right;">10</td>
-<td style="text-align: right;">33</td>
-<td style="text-align: right;">110</td>
-<td style="text-align: right;">0.47</td>
-<td style="text-align: right;">0.14</td>
+<td style="text-align: left;">Nitratos</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">1.97</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">300</td>
-<td style="text-align: right;">150</td>
-<td style="text-align: right;">84</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">0.15</td>
-<td style="text-align: right;">0.60</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">255</td>
-<td style="text-align: right;">60</td>
-<td style="text-align: right;">84</td>
-<td style="text-align: right;">300</td>
-<td style="text-align: right;">1.20</td>
-<td style="text-align: right;">0.77</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">100</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">36</td>
-<td style="text-align: right;">80</td>
-<td style="text-align: right;">0.19</td>
-<td style="text-align: right;">0.34</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">36</td>
-<td style="text-align: right;">70</td>
-<td style="text-align: right;">0.56</td>
-<td style="text-align: right;">0.70</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">45</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">0.33</td>
-<td style="text-align: right;">1.72</td>
+<td style="text-align: left;">NitrogenoT</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">2.08</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p><strong>Tabla 2.</strong> variables fisicoquimicas con menor multicolinealidad (VIF&lt;5) para el año 2023</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: right;">Acidez</th>
-<th style="text-align: right;">Cloruros</th>
-<th style="text-align: right;">Alcalinidad</th>
-<th style="text-align: right;">Sulfatos</th>
-<th style="text-align: right;">Nitratos</th>
-<th style="text-align: right;">NitrogenoT</th>
-<th style="text-align: right;">Amonio</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">33</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">0.12</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">33</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0.00</td>
-<td style="text-align: right;">0.19</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0.30</td>
-<td style="text-align: right;">0.64</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0.30</td>
-<td style="text-align: right;">0.62</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">36</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1.00</td>
-<td style="text-align: right;">0.55</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">90</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">0.20</td>
-<td style="text-align: right;">0.36</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">24</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">0.28</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">60</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">0.46</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">0.89</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">0.19</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">0.13</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">50</td>
-<td style="text-align: right;">30</td>
-<td style="text-align: right;">20</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0.05</td>
-<td style="text-align: right;">0.01</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
+<p>El análisis de DCA dio como resultado que se debe utilizar un modelo unimodal, debido a que la longitud del eje tuvo valores por encima de 2 (Leps &amp; Smilauer, 2010) para el año 2021 y 2023 (3.1118 y 2.4701, respectivamente). Los dos primeros ejes obtuvieron valores propios altos; 0.62, 0.45 para 2021 y 0.56, 0.49 para 2023. Para el año 2021, realizado con las variables Acidez, Cloruros, Alcalinidad, Sulfatos, Fosfatos y Amonio se explico el 74.4% de la inercia total (1.500 de 2.016), con los dos primeros ejes canonicos (CCA1 y CCA2) concentrando el 71.9% de la varianza explicada. Para el año 2023, el CCA realizado con las variables Acidez, Cloruros, Alcalinidad, Sulfatos, Nitratos, Nitrogeno total y Amonio explico el 81.8% de la inercia total (1.388 de 1.697), siendo tambien los dos primeros ejes que concentraron la mayor proprocion de la varianza explicada por el modelo. En ambos años las variables fisicoquimicas evaluadas mostraron un alto poder explicativo sobre la composicion íctica ( 74.4% en 2021 y 81-8% en 2023), siendo levemente superior en el segundo periodo de muestreo.</p>
+<p>El Analisis de Correspondencia Canonica para el año 2021 (Fig.1) reveló que los dos primeros ejes explican el 53.6% de la varianza total en la relación entre las variables ambeintales y la cominudad de peces (CCA1: 30.8%, CCA2: 22.8%). El primer eje canonico (CCA1) estuvo fuertemente condicionado por un gradiente de salinidad y alcalinidad en su etremo negativo. Los Cloruros ejercieron la mayor influencia sobre este eje, mostrando una robusta correlacion negativa (R = -0.74), seguidos por la Alcalinidad (R =-0.56). En contraste las variables asociadas al lado positivo mostraron fuerzas de asociacion lineales mas discretas, destacando ligeramente los Sulfatos (R = 0.24) y el Amonio (R = 0.16), cuyos vectores se proyectan hacia la derecha. El segundo eje (CCA2) estuvo definido en sus extremos por nutrientes y el pH. El amonio (R = 0.33) y la Acidez (R = 0.26) marcaron la tendencia en el extremo positivo del eje. Por otra parte, el extremo negativo de CCA2 estuvo determinado principalmente por los Cloruros (R = -0.45), la Acalinidad (R = -0.31) y los Fosfatos (R = -0.27).</p>
+<p>El CCA segrega las estaciones y las especies en respuesta a los gradientes ambientales dominantes: la Estación 8 se posiciona de forma aislada en el cuadrante superior izquierdo debido a su asociación con el gradiente de Acidez, vinculándose estrechamente con <em>Trichomycterus nigromaculatus</em> y <em>Leptoancistrus sp.</em> (Ibarra-Trujillo &amp; García-Alzate, 2023); en contraposición, el conglomerado de las Estaciones 7, 9, 10, 11 y 12 se desplaza hacia el cuadrante superior derecho bajo la influencia del vector de Amonio, donde se asocia de manera exclusiva <em>Trichomycterus sp</em>. En el sector inferior izquierdo, fuertemente influenciado por los Cloruros y la Alcalinidad, se nuclean de manera compacta las estaciones 1, 2, 3, 4 y 5, albergando la mayor diversidad del muestreo con especies como <em>Cordylancistrus setosus</em>, <em>Sturisomatichthys leightoni</em>, <em>S. aureus</em>, <em>Roeboides dayi</em>, <em>Rhamdia guatemalensis</em> y <em>Microgenys minuta</em>. Finalmente, la Estación 6 se segrega de este grupo hacia el extremo inferior del biplot, alineándose con el incremento de Fosfatos y la presencia exclusiva de <em>Trachelyopterus insignis</em>, mientras que <em>Rineloricaria magdalenae</em> se sitúa en una posición central, reflejando condiciones generalistas o intermedias en el sistema.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="PROYECTOR_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="PROYECTOR_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p><strong>Figura 1.</strong> Analisis de correspondencia canonica para el año 2021</p>
+<p><strong>Figura 1.</strong> Grafico del modelo lineal CCA (Analisis de correspondencia canonica) para el año 2021</p>
+<p>El Análisis de Correspondencia Canónica (CCA) para el año 2023 (Fig. 2) reveló que los dos primeros ejes explican el 62.8% de la variación total en la relación entre variables ambienteales y la comunidad de peces (CCA1: 33.4%, CCA2: 29.4%). El primer eje canónico (CCA1) está determinado principalmente por un gradiente de salinidad y nutrientes. En su extremo negativo, los Cloruros ejercen la mayor influencia con una fuerte correlación negativa (R = -0.82). En contraposición, el extremo positivo está dominado por el bloque de nutrientes, donde los Nitratos representan la variable con el vector de mayor longitud y el mayor peso explicativo sobre el eje (R = 0.72). Aunque el Nitrógeno Total (R = 0.20) y los Sulfatos (R = 0.20) presentan correlaciones lineales más bajas con CCA1, sus vectores se orientan en la misma dirección positiva del eje, sumándose al gradiente de enriquecimiento de nutrientes. El segundo eje (CCA2) corresponde a uun gradiente de pH y amortiguación. El extremo positivo esta feurtemente definido por la Alcalinidad (R = 0.72), mientras que el extremo negativo esta determinado por la Acidez (R = -0.77). Adicionalmente, los Sulfatos (R 0 0.63) y los Nitratos (R = 0.53) muestran una importanye proyección positiva sobre este segundo eje, lo que explica la inclinación diagonal de sus vectores hacia el cuadrante superior derecho.</p>
+<p>Las especies y las estaciones se segregan en tres grupos principales segun su asociacion con los gradientes ambientales: la Estación 8 se aísla en el cuadrante superior izquierdo en respuesta al gradiente de Alcalinidad, asociándose de forma exclusiva con <em>Trichomycterus nigromaculatus</em> y <em>Leptoancistrus sp.</em>; en contraposición, el bloque de las Estaciones 1 a la 7 se ordena en el cuadrante superior derecho en el sentido del incremento de los Nitratos y Sulfatos, concentrando a la mayor parte de la comunidad de peces como <em>Sturisomatichthys aureus</em>, <em>S. leightoni</em>, <em>Microgenys minuta</em> y el género <em>Roeboides</em>; finalmente, las Estaciones 9, 10, 11 y 12 forman un conglomerado en el cuadrante inferior izquierdo definido estrictamente por el vector de Acidez, donde se vincula directamente <em>Trichomycterus sp.</em>, mientras que la especie <em>Rineloricaria</em> se posiciona cerca del centro, exhibiendo un comportamiento generalista ante estas variables.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -389,370 +194,236 @@ La determinacion de las variables fisicoquimicas se realizaron <em>in situ</em> 
 </div>
 </div>
 </div>
-<p><strong>Figura 2.</strong> Analisis de correspondencia canonica para el año 2023</p>
-<p><strong>Tabla 2.</strong> Valores por sitio del gradiente ambiental. escala del 1-10 (menor calidad, mayor calidad respectivamente) para el año 2021</p>
+<p><strong>Figura 2.</strong> Grafico del modelo unimodal CCA (analisis de correspondencia canonica) para el año 2023</p>
+<p>Los valores de optimos (Opi) y tolerancias (Toli) calculados (Tabla 2) apoyan los patrones de ordenamiento observados en los graficos del CCA (Fig. 1-2), donde se logran evidenciar cambios drasticos en la ecologia y estructura de la comunidad de peces entre ambos periodos. La dominancia del gradiente de nutrientes en 2023 se reflejó en un marcado incremento de los óptimos en especies como <em>Sturisomatichthys leightoni</em> (de 3.86 a 10.00), <em>S. aureus</em> (de 2.93 a 8.00), <em>Microgenys minuta</em> y <em>Roeboides dayi</em> (aprox 7.00), confirmando su acople al enriquecimiento del sistema (Ramírez et al., 2022). En contraste, la estacion 8 mantuvo condiciones estables de Alcalinidad, donde <em>Trichomycterus nigromaculatus</em> y <em>Leptoancistrus sp s</em>e consolidan como especies especialistas con los optimos mas bajos del estudio (1.00), destacando el aumento en la tolerancia de <em>Leptoancistrus sp.</em> (2.58) en 2023.</p>
+<p>Por otro lado, <em>Trichomycterus sp.</em> sufrió una restricción ecológica al pasar de asociarse al Amonio con el óptimo más alto en 2021 (8.41) a quedar confinado en 2023 al gradiente de Acidez (estaciones 9 a 12), reduciendo su óptimo (4.34) y tolerancia (0.76). Finalmente, las variaciones en la comunidad reafirman la reconfiguración ambiental: especialistas de 2021 como <em>Trachelyopterus insignis</em> (ligada a Fosfatos), <em>Cordylancistrus setosus</em> y <em>Rhamdia guatemalensis</em> no se registraron en 2023, mientras que <em>Rineloricaria magdalenae</em> mantuvo su óptimo constante (aprox 4.3) y cuadruplicó su tolerancia (a 1.59), consolidándose como la principal especie generalista.</p>
+<p><strong>Tabla 2.</strong> Valores optimos (Optima) y de tolerancia (Tolerances) por especies para el año 2021 y 2023</p>
 <div class="cell">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="table table-bordered table-condensed caption-top table-sm table-striped small">
+<caption>Valores óptimos y de tolerancia por taxón (WA), 2021-2023</caption>
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;">x</th>
+<th colspan="3" data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px; color: black !important; padding-right: 4px; padding-left: 4px; background-color: grey !important;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+2021
+</div></th>
+<th colspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px; color: black !important; padding-right: 4px; padding-left: 4px; background-color: grey !important;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+2023
+</div></th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: black !important; background-color: grey !important;">Orden</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: black !important; background-color: grey !important;">Familia</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: black !important; background-color: grey !important;">Género</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Opi</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Toli</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Opi</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Toli</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">3.860780</td>
+<td rowspan="2" style="text-align: left; vertical-align: top !important;">Characiformes</td>
+<td rowspan="2" style="text-align: left; vertical-align: top !important;">Characidae</td>
+<td style="text-align: left; font-style: italic;">Microgenys minuta</td>
+<td style="text-align: right;">3.92</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">7.82</td>
+<td style="text-align: right;">0.73</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">4.319049</td>
+<td style="text-align: left; font-style: italic;">Roeboides dayi</td>
+<td style="text-align: right;">3.43</td>
+<td style="text-align: right;">1.16</td>
+<td style="text-align: right;">6.52</td>
+<td style="text-align: right;">1.64</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">4.279206</td>
+<td rowspan="9" style="text-align: left; vertical-align: top !important;">Siluriformes</td>
+<td style="text-align: left;">Auchenipteridae</td>
+<td style="text-align: left; font-style: italic;">Trachelyopterus insignis</td>
+<td style="text-align: right;">1.43</td>
+<td style="text-align: right;">1.39</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">3.314506</td>
+<td style="text-align: left;">Heptapteridae</td>
+<td style="text-align: left; font-style: italic;">Rhamdia guatemalensis</td>
+<td style="text-align: right;">3.31</td>
+<td style="text-align: right;">1.39</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">3.804645</td>
+<td rowspan="5" style="text-align: left; vertical-align: top !important;">Loricariidae</td>
+<td style="text-align: left; font-style: italic;">Cordylancistrus setosus</td>
+<td style="text-align: right;">3.63</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">NA</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">1.428328</td>
+<td style="text-align: left; font-style: italic;">Leptoancistrus sp.</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.39</td>
+<td style="text-align: right;">1.99</td>
+<td style="text-align: right;">2.58</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">8.267782</td>
+<td style="text-align: left; font-style: italic;">Rineloricaria magdalenae</td>
+<td style="text-align: right;">4.06</td>
+<td style="text-align: right;">0.40</td>
+<td style="text-align: right;">4.64</td>
+<td style="text-align: right;">1.59</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">1.000000</td>
+<td style="text-align: left; font-style: italic;">Sturisomatichthys aureus</td>
+<td style="text-align: right;">2.93</td>
+<td style="text-align: right;">1.88</td>
+<td style="text-align: right;">8.00</td>
+<td style="text-align: right;">1.39</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">10.000000</td>
+<td style="text-align: left; font-style: italic;">Sturisomatichthys leightoni</td>
+<td style="text-align: right;">3.86</td>
+<td style="text-align: right;">1.39</td>
+<td style="text-align: right;">10.00</td>
+<td style="text-align: right;">1.59</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">6.372014</td>
+<td rowspan="2" style="text-align: left; vertical-align: top !important;">Trichomycteridae</td>
+<td style="text-align: left; font-style: italic;">Trichomycterus nigromaculatus</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.39</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">1.59</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">8.150610</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">9.229634</td>
+<td style="text-align: left; font-style: italic;">Trichomycterus sp.</td>
+<td style="text-align: right;">8.41</td>
+<td style="text-align: right;">1.37</td>
+<td style="text-align: right;">4.34</td>
+<td style="text-align: right;">0.76</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p><strong>Tabla 3.</strong> Valores por sitio del gradiente ambiental. escala del 1-10 (menor calidad, mayor calidad respectivamente) para el año 2023</p>
+<p>El comportamiento espacial del índice de Calidad Ecológica (ICE) reveló una reestructuracion inversa entre los tramos del río para 2021 y 2023(Hernández et al., 2020; Forero et al., 2014). Durante 2021, la mayor calidad ecológica se concentró en el tramo comprendido por los sitios v7 y v9 a v12 (ICE; 6.69 - 6.85), mientras que el tramo v1 a v6 presentó valores reducidos (ICE: 3.78 - 4.76) (Tabla 3). Para el año 2023, este patrón se invirtió: el tramo v1 a v6 incfementó sustancialmante su calidad ecológica (ICE: 5.98 - 7.05) impulsando por la dinámica de nutrientes (Nitratos p = 0.717), mientras que los sitios v7 y v9 a v12 experimentaron una pérdida en su calidad (ICE: 4.96 - 5.11) asociada al sesgo de Acidez. Por su parte, la estación v8 se consolido como la localidad con la condición ecologica mas critica y persistente del estudio (ICE: 3.10 en 2021 y 2.80 en 2023), explicando su aislamiento en los análisis de ordenaçion y su seección exclusica por parte de los taxones de bajo óptimo ecológico (<em>Trichomycterus nigromaculatus</em> y <em>Leptoancistrus sp.</em>). Gutiérrez Guzmán et al, (2014b) afirma que un kg de cafe procesado contamina tanto como vertimientos de agua domestica, observando la relacion entre las altas concentraciones de acidez, esta reduce el pH de forma significativa, aumentando la acidez del cuerpo de agua.</p>
+<p><strong>Tabla 3.</strong> Valores del ICE para cada estacion de muestreo del año 2021</p>
 <div class="cell">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<table class="table table-bordered table-condensed caption-top table-sm table-striped small">
+<caption>Índice de Calidad Ecológica (ICE) por sitio, 2021-2023</caption>
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;">x</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">7.391270</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">10.000000</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">7.597928</td>
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px; color: black !important; padding-right: 4px; padding-left: 4px; background-color: grey !important;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+2021
+</div></th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px; color: black !important; padding-right: 4px; padding-left: 4px; background-color: grey !important;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+2023
+</div></th>
 </tr>
 <tr class="even">
-<td style="text-align: right;">7.980753</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">7.717443</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">7.348755</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">4.641889</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">1.000000</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">3.501726</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">4.969594</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">5.007225</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">3.518821</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><strong>Tabla 4.</strong> Valores optimos (Optima) y de tolerancia (Tolerances) por especies para el año 2021</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: right;">Optima</th>
-<th style="text-align: right;">Tolerances</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">ID</td>
-<td style="text-align: right;">5.760250</td>
-<td style="text-align: right;">3.2081024</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Cordylancistrus setosus</td>
-<td style="text-align: right;">3.628878</td>
-<td style="text-align: right;">1.2282959</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Microgenys minuta</td>
-<td style="text-align: right;">3.917436</td>
-<td style="text-align: right;">0.4622182</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Rhamdia guatemalensis</td>
-<td style="text-align: right;">3.314506</td>
-<td style="text-align: right;">1.3869707</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Rineloricaria magdalenae</td>
-<td style="text-align: right;">4.058921</td>
-<td style="text-align: right;">0.3994503</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Roeboides dayi</td>
-<td style="text-align: right;">3.427183</td>
-<td style="text-align: right;">1.1620422</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Sturisomatichthys aureus</td>
-<td style="text-align: right;">2.932457</td>
-<td style="text-align: right;">1.8822677</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Sturisomatichthys leightoni</td>
-<td style="text-align: right;">3.860780</td>
-<td style="text-align: right;">1.3869707</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Trachelyopterus insignis</td>
-<td style="text-align: right;">1.428328</td>
-<td style="text-align: right;">1.3869707</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Trichomycterus nigromaculatus</td>
-<td style="text-align: right;">1.000000</td>
-<td style="text-align: right;">1.3869707</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Leptoancistrus sp.</td>
-<td style="text-align: right;">1.000000</td>
-<td style="text-align: right;">1.3869707</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Trichomycterus sp.</td>
-<td style="text-align: right;">8.411786</td>
-<td style="text-align: right;">1.3664181</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><strong>Tabla 5.</strong> Valores optimos (Optima) y de tolerancia (Tolerances) por especies para el año 2023</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: right;">Optima</th>
-<th style="text-align: right;">Tolerances</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">ID</td>
-<td style="text-align: right;">5.361441</td>
-<td style="text-align: right;">2.4424303</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Microgenys minuta</td>
-<td style="text-align: right;">7.820331</td>
-<td style="text-align: right;">0.7253482</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Rineloricaria magdalenae</td>
-<td style="text-align: right;">4.641889</td>
-<td style="text-align: right;">1.5886180</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Roeboides dayi</td>
-<td style="text-align: right;">6.522254</td>
-<td style="text-align: right;">1.6420118</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Sturisomatichthys aureus</td>
-<td style="text-align: right;">8.000716</td>
-<td style="text-align: right;">1.3892184</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Sturisomatichthys leightoni</td>
-<td style="text-align: right;">10.000000</td>
-<td style="text-align: right;">1.5886180</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Trichomycterus nigromaculatus</td>
-<td style="text-align: right;">1.000000</td>
-<td style="text-align: right;">1.5886180</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Leptoancistrus sp.</td>
-<td style="text-align: right;">1.989605</td>
-<td style="text-align: right;">2.5752044</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Trichomycterus sp.</td>
-<td style="text-align: right;">4.342740</td>
-<td style="text-align: right;">0.7574950</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<p><strong>Tabla 6.</strong> Valores del ICE para cada estacion de muestreo del año 2021</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: right;">x</th>
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: black !important; background-color: grey !important;">Sitio</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">ICE</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">ICE</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">V1</td>
-<td style="text-align: right;">3.858507</td>
+<td style="text-align: right;">3.86</td>
+<td style="text-align: right;">6.82</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">V2</td>
-<td style="text-align: right;">4.385171</td>
+<td style="text-align: right;">4.39</td>
+<td style="text-align: right;">7.05</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">V3</td>
-<td style="text-align: right;">4.133922</td>
+<td style="text-align: right;">4.13</td>
+<td style="text-align: right;">5.98</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">V4</td>
-<td style="text-align: right;">4.362263</td>
+<td style="text-align: right;">4.36</td>
+<td style="text-align: right;">6.18</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">V5</td>
-<td style="text-align: right;">4.763616</td>
+<td style="text-align: right;">4.76</td>
+<td style="text-align: right;">6.19</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">V6</td>
-<td style="text-align: right;">3.780948</td>
+<td style="text-align: right;">3.78</td>
+<td style="text-align: right;">6.19</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">V7</td>
-<td style="text-align: right;">6.848988</td>
+<td style="text-align: right;">6.85</td>
+<td style="text-align: right;">4.96</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">V8</td>
-<td style="text-align: right;">3.102980</td>
+<td style="text-align: right;">3.10</td>
+<td style="text-align: right;">2.80</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">V9</td>
-<td style="text-align: right;">6.817233</td>
+<td style="text-align: right;">6.82</td>
+<td style="text-align: right;">5.07</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">V10</td>
-<td style="text-align: right;">6.758852</td>
+<td style="text-align: right;">6.76</td>
+<td style="text-align: right;">5.06</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">V11</td>
-<td style="text-align: right;">6.764262</td>
+<td style="text-align: right;">6.76</td>
+<td style="text-align: right;">5.09</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">V12</td>
-<td style="text-align: right;">6.691159</td>
+<td style="text-align: right;">6.69</td>
+<td style="text-align: right;">5.11</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-<p><strong>Tabla 7.</strong> Valores del ICE para cada estacion de muestreo del año 2023</p>
+<p>para fundamentar la estructura de las agrupaciones espaciales en los dendogramas, se evaluó en primer lugar la relación entre las variables fisicoquimicas y el Índice de Calidad Ecológica (ICE) mediante una correlacioón de Spearman. Para el 2021 los Cloruros fueron la variable determinante con una relación inversa significativa sobre el ICE ( R = -0.743, p = 0.0056) y para el 2023 se obtuvieron dos variables Nitratos (R = 0.717, p = 0.0087) y Cloruros R = -0.626, p = 0.0294), se excluyo nitratos debido a que no mantiene una correlación inversa, cuya alta presencia en cuerpos de agua se asocia a contaminación por fertilizantes agricolas y residuos indistriales, por lo que cloruros al ser inversa indica que a menor concentración en cuerpos de agua mejor calidad se encuentra, mientras que a mayor cantidad evidencia toxicidad para peces y organismos acuaticos (Elphick et al., 2011; Aryal, S., et al., 2012). En 2021 (Fig. 3), la influencia de los Cloruros generó una configuración espacial heterogénea a lo largo de la cuenca. El Group 1 (Verde; n = 8) reunió discontinuamente estaciones del tramo medio e inferior (V1, V2, V5, V7 y V9 a V12) con una calidad ecológica moderada-alta (ICE 5.86 - 1.29). En contraste, el Group 2 (Amarillo; n = 1) segregó de forma independiente a la estación V6 (ICE = 3.78) por la influencia puntual de Fosfatos y la presencia de <em>Trachelyopterus insignis</em>, mientras que el Group 3 (Rojo; n = 3) agrupó a las estaciones más perturbadas V3, V4 y V8, registrando la menor calidad ecológica (ICE 3.87 - 0.67).</p>
 <div class="cell">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: right;">x</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">V1</td>
-<td style="text-align: right;">6.818413</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">V2</td>
-<td style="text-align: right;">7.053862</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">V3</td>
-<td style="text-align: right;">5.977988</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">V4</td>
-<td style="text-align: right;">6.184603</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">V5</td>
-<td style="text-align: right;">6.194109</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">V6</td>
-<td style="text-align: right;">6.192961</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">V7</td>
-<td style="text-align: right;">4.962222</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">V8</td>
-<td style="text-align: right;">2.803202</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">V9</td>
-<td style="text-align: right;">5.065186</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">V10</td>
-<td style="text-align: right;">5.064689</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">V11</td>
-<td style="text-align: right;">5.087680</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">V12</td>
-<td style="text-align: right;">5.105671</td>
-</tr>
-</tbody>
-</table>
+<div>
+<figure class="figure">
+<p><img src="PROYECTOR_files/figure-html/unnamed-chunk-13-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
 </div>
 </div>
+</div>
+<p><strong>Figura 3</strong>. Dendograma que relaciona los Cloruros contra el ICE para el año 2021</p>
+<p>Para 2023 (Fig. 4), la persistencia de la presión por Cloruros reestructuró la composición de los conglomerados. El Group 1 (Verde; N = 6) concentró el tramo inferior y sitios condicionados por tensores iónicos (V8, V6 y V9 a V12), reflejando la convergencia ambiental de este sector. Por su parte, el Group 2 (Amarillo; N = 2) quedó reducido a las estaciones V2 y V5 como un bloque intermedio, mientras que el Group 3 (Rojo; N = 4) reunió a V1, V3, V4 y V7, evidenciando la reorganización biológica y comunitaria de la cuenca media-alta.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
@@ -762,61 +433,210 @@ La determinacion de las variables fisicoquimicas se realizaron <em>in situ</em> 
 </div>
 </div>
 </div>
-<p><strong>Figura 3</strong>. Dendograma que relaciona la Acidez contra el ICE para el año 2021</p>
+<p><strong>Figura 4</strong>. Dendograma que relaciona los Cloruros contra el ICE para el año 2023</p>
+<p>Durante el año 2021 (Tabla 4-5) la calidad ecológica mostró una distribución heterogénea condicionada por un severo gradiente de salinidad iónica. La categoría Buena (n = 8) reunió la mayor parte de las estaciones del tramo medio e inferior, alcanzando un ICE promedio de 5.86 - 1.29 (Rango: 3.86 - 6.85) en sitios donde los Cloruros se mantuvieron bajos (43.75 - 26.15 mg/L). En contraste, la categoría Regular (n = 3; V3, V4 y V8) presentó una calidad reducida con un ICE medio de 3.87 - 0.67 (3.10 - 4.36) coincidiendo con un incremento drástico en la carga de Cloruros (160.0 - 17.32 mg/L). Por su parte, la categoría Crítica (n =1) representada únicamente por la estación V6 (ICE = 3.78) registró el pico máximo absoluto de Cloruros en el estudio (250.0 mg/L), confirmando que la salinización actuó como el principal limitante biológico en este periodo.</p>
+<p><strong>Tabla 4.</strong> Estimaciones de la media, desviacion estandar, minimo y maximo del valor del ICE en cada sitio para el año 2021-2023</p>
 <div class="cell">
 <div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="PROYECTOR_files/figure-html/unnamed-chunk-15-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
+<table class="table table-bordered table-condensed caption-top table-sm table-striped small">
+<caption>Estadísticas de ICE por categoría de calidad ecológica, 2021 vs 2023</caption>
+<colgroup>
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="5" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px; color: black !important; padding-right: 4px; padding-left: 4px; background-color: grey !important;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+2021
+</div></th>
+<th colspan="5" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px; color: black !important; padding-right: 4px; padding-left: 4px; background-color: grey !important;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+2023
+</div></th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: black !important; background-color: grey !important;">Calidad</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Media</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">DE</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Min</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Max</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">n</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Media</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">DE</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Min</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Max</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Buena</td>
+<td style="text-align: right;">5.86</td>
+<td style="text-align: right;">1.29</td>
+<td style="text-align: right;">3.86</td>
+<td style="text-align: right;">6.85</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">6.62</td>
+<td style="text-align: right;">0.61</td>
+<td style="text-align: right;">6.19</td>
+<td style="text-align: right;">7.05</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Regular</td>
+<td style="text-align: right;">3.87</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">3.10</td>
+<td style="text-align: right;">4.36</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5.99</td>
+<td style="text-align: right;">0.77</td>
+<td style="text-align: right;">4.96</td>
+<td style="text-align: right;">6.82</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Critica</td>
+<td style="text-align: right;">3.78</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">3.78</td>
+<td style="text-align: right;">3.78</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4.89</td>
+<td style="text-align: right;">1.11</td>
+<td style="text-align: right;">2.80</td>
+<td style="text-align: right;">6.19</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-</div>
-<p><strong>Figura 4</strong>. Dendograma que relaciona la Acidez contra el ICE para el año 2023</p>
+<p>Para el periodo 2023, la cuenca experimentó una reducción generalizada en los niveles de Cloruros, pero la variable mantuvo un control discreto y escalonado sobre las categorías de calidad. La categoría Buena (n = 2) quedó restringida a las estaciones V2 y V5, incrementando su calidad promedio a 6.62 - 0.61 (máximo de 7.05) bajo concentraciones fijas de 30.0 mg/L de Cloruros. La categoría Regular (n = 6; V1, V3, V4 y V7) alcanzó un ICE medio de 5.99 - 0.77 ( 4.96 - 6.82) en un umbral intermedio de 40.0 mg/L. Finalmente, la categoría Crítica (n = 6) se expandió hacia el sector inferior y sitios condicionados por tensores iónicos (V8, V6 y V9 a V12), con una media de ICE de 4.89 - 1.11 (mínimo de 2.80 en V8) y un techo constante de 50.00 mg/L de Cloruros.</p>
+<p><strong>Tabla 5.</strong> Estimaciones de la media, desviacion estandar, minimo y maximo del valor de los Cloruros en cada sitio para el año 2021-2023</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 6
-  cluster1 media      DE   min   MAX     n
-     &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt;
-1        1  4.21  0.367   3.78  4.76     6
-2        2  6.78  0.0605  6.69  6.85     5
-3        3  3.10 NA       3.10  3.10     1</code></pre>
+<div class="cell-output-display">
+<table class="table table-bordered table-condensed caption-top table-sm table-striped small">
+<caption>Estadísticas de Cloruros por categoría de calidad ecológica, 2021 vs 2023</caption>
+<colgroup>
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="5" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px; color: black !important; padding-right: 4px; padding-left: 4px; background-color: grey !important;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+2021
+</div></th>
+<th colspan="5" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px; color: black !important; padding-right: 4px; padding-left: 4px; background-color: grey !important;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+2023
+</div></th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" style="text-align: left; font-weight: bold; color: black !important; background-color: grey !important;">Calidad</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Media</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">DE</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Min</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Max</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">n</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Media</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">DE</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Min</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">Max</th>
+<th data-quarto-table-cell-role="th" style="text-align: right; font-weight: bold; color: black !important; background-color: grey !important;">n</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Buena</td>
+<td style="text-align: right;">43.75</td>
+<td style="text-align: right;">26.15</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Regular</td>
+<td style="text-align: right;">160.00</td>
+<td style="text-align: right;">17.32</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Critica</td>
+<td style="text-align: right;">250.00</td>
+<td style="text-align: right;">NA</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-<p><strong>Tabla 8.</strong> Estimaciones de la media, desviacion estandar, minimo y maximo del valor del ICE en cada sitio para el año 2021</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code># A tibble: 3 × 6
-  cluster2 media      DE   min   MAX     n
-     &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;int&gt;
-1        1  6.40  0.427   5.98  7.05     6
-2        2  5.06  0.0557  4.96  5.11     5
-3        3  2.80 NA       2.80  2.80     1</code></pre>
-</div>
-</div>
-<p><strong>Tabla 9.</strong> Estimaciones de la media, desviacion estandar, minimo y maximo del valor del ICE en cada sitio para el año 2023</p>
+<p>##CONCLUSION La aplicación del Índice de Calidad Ecológica (ICE) basado en el ensamblaje de peces permitió evidenciar que la calidad ecológica del tramo bajo del río Sevilla, Reserva Ecoturística La Danta, no es un estado fijo sino un proceso dinámico, cuya estructura espacial se reconfiguró de forma sustancial entre 2021 y 2023. Mientras que en 2021 la mejor condición ecológica se concentró en el tramo correspondiente a las estaciones V7 y V9-V12, en 2023 este patrón se invirtió, desplazando la mejor calidad hacia el tramo V1-V6. Esta reestructuración estuvo estadísticamente asociada a un cambio en la variable ambiental que mejor explicó la variación biológica entre periodos —de la Alcalinidad en 2021 al régimen de Cloruros y Nitratos en 2023—, lo que sugiere que las presiones ambientales dominantes sobre el sistema no son constantes en el tiempo, sino que responden a la variabilidad de los aportes de origen agrícola (cultivos de banano y café) y, posiblemente, al régimen hidroclimático de cada periodo de muestreo. La estación V8 se destacó como el único punto de condición crítica y persistente en ambos años (ICE = 3.10 en 2021 y 2.80 en 2023), asociada exclusivamente a las especies de menor óptimo ecológico del estudio (Trichomycterus nigromaculatus y Leptoancistrus sp.). Este hallazgo señala a dicho sitio como prioritario para futuras acciones de monitoreo y manejo, dado que su estabilidad en el tiempo sugiere una fuente de perturbación puntual y sostenida, más que un evento transitorio. A nivel de comunidad íctica, la pérdida de tres taxones entre 2021 y 2023 (Cordylancistrus setosus, Rhamdia guatemalensis y Trachelyopterus insignis), junto con el incremento generalizado en los valores óptimos de especies asociadas al enriquecimiento de nutrientes (Sturisomatichthys leightoni, S. aureus, Roeboides dayi), evidencian un proceso de reemplazo de especies sensibles por taxones más tolerantes, consistente con una intensificación de la presión antrópica sobre el sistema durante el periodo evaluado. Estos resultados confirman la utilidad del ICE basado en peces como herramienta de bioindicación sensible a cambios interanuales en sistemas lóticos tropicales, y resaltan la necesidad de monitoreos continuos —y no solo puntuales— para diferenciar tendencias reales de fluctuaciones naturales del sistema. Se recomienda ampliar el periodo de muestreo a más de dos años, incorporar variables de caudal y régimen hidroclimático (ENSO), y verificar la fuente específica de perturbación en la estación V8, con el fin de fortalecer las bases para la gestión y conservación de la cuenca baja del río Sevilla.</p>
 </section>
 <section id="referencias" class="level2">
-<h2 class="anchored" data-anchor-id="referencias">Referencias</h2>
+<h2 class="anchored" data-anchor-id="referencias">REFERENCIAS</h2>
 <ol type="1">
+<li><p>Aryal, S., et al.&nbsp;(2012). Water quality under intensive banana production and extensive pastureland in tropical Mexico. Journal of Plant Nutrition and Soil Science, 175(3). https://doi.org/10.1002/jpln.201100117</p></li>
 <li><p>Bazin, J., van der heijden, A., de la Loma Gonzáles, B., Waterloo, M., &amp; van Meijeren, S. (2022). Evaluación del estado actual de las cuencas del Río Frío y del Río Sevilla (N. Herrera Jiménez &amp; T. de Klein, Trads; Reporte No.&nbsp;211296). Netherlands Enterprise Agency (RVO). https://resiliencebv.com/wp-conten/uploads/2024/08/2.-Magdalena-CurrentBasinState-Report-final-SP.pdf</p></li>
 <li><p>Blanco Cervantes, C. M., &amp; Blanco-Cervantes, G. (2023). Composición y estructura de la fauna íctica del tramo bajo del río Gaira, Sierra Nevada de Santa Marta (SNSM), Caribe colombiano.&nbsp;Actualidades Biológicas,&nbsp;45(119), 1–16. <a href="https://doi.org/10.17533/udea.acbi/v45n119a01" class="uri">https://doi.org/10.17533/udea.acbi/v45n119a01</a>&nbsp;</p></li>
 <li><p>Blanco Cervantes, C., &amp; Blanco-Cervantes, G. (2022). Estructura y composición de la ictiofauna presente en el tramo bajo del río Córdoba, Sierra Nevada de Santa Marta (SNSM), Caribe Colombiano.&nbsp;Revista de La Academia Colombiana de Ciencias Exactas, Fisicas y Naturales,&nbsp;46(178), 137–153. <a href="https://doi.org/10.18257/raccefy" class="uri">https://doi.org/10.18257/raccefy</a>&nbsp;</p></li>
 <li><p>Chalar, G., Arocena, R., Pacheco, J. P., &amp; Fabián, D. (2011). Trophic assessment of streams in Uruguay: A Trophic State Index for Benthic Invertebrates (TSI-BI).&nbsp;<em>Ecological Indicators</em>,&nbsp;<em>11</em>(2), 362–369. https://doi.org/10.1016/j.ecolind.2010.06.004</p></li>
+<li><p>Elphick, J. R. F., Bergh, K. D., &amp; Bailey, H. C. (2011). Chronic toxicity of chloride to freshwater species: effects of hardness and implications for water quality guidelines. Environmental Toxicology and Chemistry, 30(1), 239–246. https://doi.org/10.1002/etc.365</p></li>
 <li><p>Esselman, P. C., Freeman, M. C., &amp; Pringle, C. M. (2006). Fish-assemblage variation between geologically defined regions and across a longitudinal gradient in the Monkey River Basin, Belize.&nbsp;Journal of the North American Benthological Society,&nbsp;25(1), 142–156. https://doi.org/10.1899/08873593(2006)25</p></li>
 <li><p>Forero, L. C., Longo, M., John Jairo, R., &amp; Guillermo, C. (2014). Índice de calidad ecológica con base en macroinvertebrados acuáticos para la cuenca del río Negro (ICERN-MAE), Colombia.&nbsp;<em>Revista de biologia tropical</em>,&nbsp;<em>62 Suppl 2</em>, 233–247. https://doi.org/10.15517/rbt.v62i0.15790</p></li>
 <li><p>Fundación Pro-Sierra Nevada de Santa Marta, Prosierra. Recuperado de <a href="https://www.prosierra.org/">Prosierra | Fundación Pro-Sierra Nevada de Santa Marta</a></p></li>
-<li><p>García-Alzate, C. A. (2007). Análisis fisicoquímico y biológico comparado en dos Quebradas de alta montaña neotropical.</p></li>
+<li><p>García-Alzate, C. A. (2007). Análisis fisicoquímico y biológico comparado en dos Quebradas de alta montaña neotropical. Gutiérrez Guzmán, N., Valencia Granada, E., &amp; Aragon Calderon, R. A. (2014a). EFICIENCIA DE REMOCIÓN EN SISTEMAS DE TRATAMIENTO DE AGUAS RESIDUALES DEL BENEFICIO DE CAFÉ (Coffea arabica). Colombia Forestal, 17(2), 151. https://doi.org/10.14483/udistrital.jour.colomb.for.2014.2.a02</p></li>
 <li><p>Guzman-Soto, C. J. y Tamaris-Turizo, C. E. (2026). Guía para el cálculo del índice de calidad ecológica (ICE) en el software R. <em>Intropica</em>, 21(1).</p></li>
 <li><p>Haase, R., y Nolte, U. (2008). The invertebrate species index (ISI) for streams in southeast Queensland, Australia. Ecological Indicators, 8(5), 599–613</p></li>
 <li><p>Hernández, A., Ríos-Pulgarín, M., Acosta, C., Palacio-Baena, J. y Álvarez-Moreno, L. (2020). Índice de calidad ecológica y gestión hídrica en tres ecosistemas de Colombia. Revista de Biología Tropical, 68(4), 1337–1351. <a href="https://doi.org/10.15517/rbt.v68i4.43552" class="uri">https://doi.org/10.15517/rbt.v68i4.43552</a></p></li>
+<li><p>Ibarra-Trujillo, E. J., &amp; García-Alzate, C. A. (2023). Ecología trófica y reproductiva del bagresito endémico Trichomycterus nigromaculatus (Siluriformes: Trichomycteridae) en el río Gaira, Colombia. Intropica, 18(1), 86–99. https://doi.org/10.21676/23897864.4670</p></li>
 <li><p>Juggins, S, (2022) rioja: Analysis of Quaternary Science Data, R package version (1,0-5). <a href="https://cran,r-project,org/package=rioja" class="uri">https://cran,r-project,org/package=rioja</a></p></li>
 <li><p>Kassambara Ay Mundt F (2020), factoextra: Extract and Visualize the Results of Multivariate Data Analyses, R package version 1,0,7, <a href="https://cran,r-project,org/package=factoextra" class="uri">https://cran,r-project,org/package=factoextra</a></p></li>
+<li><p>Leps, J., &amp; Smilauer, P. (2010). Multivariate Analysis of Ecological Data using CANOCO. https://doi.org/10.1017/cbo9780511615146</p></li>
 <li><p>Oksanen J, Simpson G, Blanchet F, Kindt R, Legendre P, Minchin P, O’Hara R, Solymos P, Stevens M, Szoecs E, Wagner H, BarbourM, Bedward M, Bolker B, Borcard D, Carvalho G, Chirico M, De Caceres M, Durand S, Evangelista H, FitzJohn R, Friendly M, Furneaux B, Hannigan G, Hill M, Lahti L, McGlinn D, Ouellette M, Ribeiro Cunha E, Smith T, Stier A, Ter Braak C. y Weedon J (2022), vegan: Community Ecology Package, R package version 2,6-4. <a href="https://cran,r-project,org/package=vegan" class="uri">https://cran,r-project,org/package=vegan</a></p></li>
 <li><p>Parada, G., Zarate, E., Arevalo, D., &amp; Kuiper, D. (2015). Evaluación de Riesgos y Oportunidades de Agua para las cuencas de los ríos Frío y Sevilla en “La Zona Bananera” Colombia.</p></li>
 <li><p>Quiñones, E. S. (2022).&nbsp;<em>Influencia de la calidad ambiental en la dinámica del ensamblaje de peces de interés comercial en la Bahía de Tumaco, Pacífico colombiano</em>. Edu.Co. Retrieved June 25, 2026, from https://bffrepositorio.unal.edu.co/server/api/core/bitstreams/d321333c-ce3d-4443-83bb-13afb02a8195/content</p></li>
 <li><p>R Core Team (2026). _R: A Language and Environment for Statistical Computing_. R Foundation for Statistical Computing, Vienna, Austria. &lt;https://www.R-project.org/&gt;.</p></li>
+<li><p>Ramírez, A., et al.&nbsp;(2022). Effects of human disturbance on habitat and fish diversity in Neotropical streams. PLOS ONE, 17(9). https://doi.org/10.1371/journal.pone.0274191</p></li>
 <li><p>Wickham, H<strong>.</strong>, Averick, M., Bryan, J., Chang, W., McGowan, L. D., François, R., Grolemund, G., Hayes, A., Henry, L., Hester, J., Kuhn, M., Pedersen, T. L., Miller, E., Bache, S. M., Müller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., Takahashi, K., Vaughan, D., Wilke, C., Woo, K. y Yutani, H. (2019). Welcome to the tidyverse. <em>Journal of Open Source Software</em>, 4(43), 1686. <a href="https://doi.org/10.21105/joss.01686" class="uri">https://doi.org/10.21105/joss.01686</a></p></li>
+<li></li>
 </ol>
 </section>
 </section>
