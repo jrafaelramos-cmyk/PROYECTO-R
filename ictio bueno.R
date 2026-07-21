@@ -10,9 +10,32 @@ library(factoextra)
 library(usdm)
 library(tidyr)
 library(tidyverse)
+library(ggplot2)
+library(ggrepel)
+library(dplyr)
+library(tibble)
+library(stringr)
 
 FQ1  <- read_excel("datos decentes.xlsx", sheet = "FQ1")  %>% column_to_rownames("ID")
 FQ2  <- read_excel("datos decentes.xlsx", sheet = "FQ2")  %>% column_to_rownames("ID")
+
+FQ1_limpio <- data.frame(
+  lapply(FQ1, function(col) {
+    as.numeric(gsub(",", ".", as.character(col), fixed = TRUE))
+  }),
+  row.names = rownames(FQ1),
+  check.names = FALSE
+)
+FQ2_limpio <- data.frame(
+  lapply(FQ2, function(col) {
+    as.numeric(gsub(",", ".", as.character(col), fixed = TRUE))
+  }),
+  row.names = rownames(FQ2),
+  check.names = FALSE
+)
+
+
+
 ICT1 <- read_excel("datos decentes.xlsx", sheet = "ICT1") %>% column_to_rownames("ID")
 ICT2 <- read_excel("datos decentes.xlsx", sheet = "ICT2") %>% column_to_rownames("ID")
 
@@ -38,12 +61,25 @@ corrplot(matriz_cor2,
          tl.col = "black",
          tl.srt = 45)
 
-vif(FQ2_limpio)
-vifstep(FQ2_limpio)
+
 viffq2021 <- vifstep(FQ1_limpio, th = 5)
 viffq2023 <- vifstep(FQ2_limpio, th = 5)
-knitr::kable(viffq2023@results)
-knitr::kable(viffq2021@results)
+
+tabla_vif_2021 <- viffq2021@results %>% rename(VIF_2021 = VIF)
+tabla_vif_2023 <- viffq2023@results %>% rename(VIF_2023 = VIF)
+
+tabla_comparativa <- full_join(tabla_vif_2021, tabla_vif_2023, by = "Variables") %>%
+  rename(Variable = Variables)
+
+kable(tabla_comparativa, digits = 2,
+      col.names = c("Variable", "2021", "2023"),
+      caption = "Comparación de VIF por año") %>%
+  kable_styling(bootstrap_options = c("striped", "bordered"), full_width = FALSE) %>%
+  row_spec(0, bold = TRUE, background = "#4472c4", color = "white")
+
+
+
+
  #AGRUPAR LAS VARIABLES EN UN DATAFRAME
 
 varv2021 <- viffq2021@results$Variables
@@ -69,9 +105,85 @@ AmbTrans2023 <- decostand(comFQICT2023,"range",MARGIN = 2)
 
 RDA_ICE1 <- rda(logspp2021~Acidez+Cloruros+Alcalinidad+Sulfatos+Fosfatos+Amonio,data=AmbTrans2021)
 CCA_ICE2 <- cca(logspp2023~Acidez+Cloruros+Alcalinidad+Sulfatos+Nitratos+NitrogenoT+Amonio,data=AmbTrans2023)
-plot(RDA_ICE1)
-plot(CCA_ICE2)
 
+-------------------#GRAFICAR MODELOS-----------------
+plot_ordenacion <- function(modelo, titulo = "", tipo_eje = "RDA") {
+  
+  ## --- Scores (funciona igual para rda y cca) ---
+  sitios <- as.data.frame(scores(modelo, display = "sites", scaling = 2)) %>%
+    rownames_to_column("Sitio")
+  
+  especies <- as.data.frame(scores(modelo, display = "species", scaling = 2)) %>%
+    rownames_to_column("Taxon") %>%
+    mutate(Genero = word(Taxon, 1))
+  
+  ambiente <- as.data.frame(scores(modelo, display = "bp", scaling = 2)) %>%
+    rownames_to_column("Variable")
+  
+  ## --- Nombres de columnas de eje (RDA1/RDA2 o CCA1/CCA2 según el modelo) ---
+  eje1 <- names(sitios)[2]
+  eje2 <- names(sitios)[3]
+  
+  ## --- % varianza explicada (constrained) por eje ---
+  eig_restr <- modelo$CCA$eig
+  var_total <- sum(modelo$CA$eig, modelo$CCA$eig)
+  var_exp   <- round(100 * eig_restr / var_total, 1)
+  
+  ## --- Reescalar flechas ambientales al tamaño de la nube de puntos ---
+  rango_pts <- max(abs(c(sitios[[eje1]], sitios[[eje2]],
+                         especies[[eje1]], especies[[eje2]])))
+  rango_amb <- max(abs(c(ambiente[[eje1]], ambiente[[eje2]])))
+  mult <- 0.85 * rango_pts / rango_amb
+  ambiente <- ambiente %>%
+    mutate(across(c(all_of(eje1), all_of(eje2)), ~ . * mult))
+  
+  ## --- Gráfico ---
+  ggplot() +
+    geom_hline(yintercept = 0, linetype = "dashed", color = "grey60") +
+    geom_vline(xintercept = 0, linetype = "dashed", color = "grey60") +
+    
+    # Sitios
+    geom_point(data = sitios, aes(.data[[eje1]], .data[[eje2]]),
+               shape = 16, color = "black", size = 2.3) +
+    geom_text_repel(data = sitios, aes(.data[[eje1]], .data[[eje2]], label = Sitio),
+                    size = 3, color = "grey25", max.overlaps = Inf,
+                    segment.size = 0.2, segment.color = "grey60",
+                    box.padding = 0.3, min.segment.length = 0) +
+    
+    # Especies (taxones), un color por género
+    geom_point(data = especies, aes(.data[[eje1]], .data[[eje2]], color = Genero),
+               size = 2.6) +
+    geom_text_repel(data = especies, aes(.data[[eje1]], .data[[eje2]],
+                                         label = Taxon, color = Genero),
+                    size = 3, fontface = "italic", max.overlaps = Inf,
+                    segment.size = 0.2, box.padding = 0.35,
+                    min.segment.length = 0, show.legend = FALSE) +
+    
+    # Variables ambientales
+    geom_segment(data = ambiente, aes(x = 0, y = 0,
+                                      xend = .data[[eje1]], yend = .data[[eje2]]),
+                 arrow = arrow(length = unit(0.2, "cm")),
+                 color = "black", linewidth = 0.6) +
+    geom_text_repel(data = ambiente, aes(.data[[eje1]], .data[[eje2]], label = Variable),
+                    color = "black", fontface = "bold", size = 3.3,
+                    max.overlaps = Inf, min.segment.length = 0) +
+    
+    scale_color_viridis_d(option = "turbo", name = "Género") +
+    labs(title = titulo,
+         x = paste0(eje1, " (", var_exp[1], "%)"),
+         y = paste0(eje2, " (", var_exp[2], "%)")) +
+    theme_bw(base_size = 12) +
+    theme(panel.grid = element_blank(),
+          legend.text = element_text(face = "italic"))
+}
+
+p_rda2021 <- plot_ordenacion(RDA_ICE1, titulo = "RDA 2021")
+p_cca2023 <- plot_ordenacion(CCA_ICE2, titulo = "CCA 2023")
+print(p_rda2021)
+print(p_cca2023)
+
+
+---------------------#----------------
 x1 <-(RDA_ICE1$CCA$u[,1])
 x2 <-(CCA_ICE2$CCA$u[,1])
 RDA2021Scale <- scales::rescale(x1, to = c(1, 10)) #reescala los puntajes extraidos en la linea anterior ed 1 a 10
@@ -89,7 +201,7 @@ colSums(logspp2023)
 # Eliminar columnas con suma cero
 logspp20233 <- logspp2023[, colSums(logspp2023) > 0]
 # Verificar cuantas especies quedaron
-ncol(logspp20233)
+#ncol(logspp20233)
 # Ahora si correr WA
 fit2023 <- WA(logspp20233, ACC2023Scale, tolDW = TRUE)
 
